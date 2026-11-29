@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-28T02:55:48Z",
+ "fetched_at": "2026-11-29T01:35:13Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -4139,7 +4139,12 @@
     "rank": "species",
     "group": "Aves"
    },
-   "photo": null
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/486315230/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/486315230/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) Duncan Henderson, algunos derechos reservados (CC BY-NC), subido por Duncan Henderson"
+   }
   },
   {
    "count": 2,
@@ -4152,10 +4157,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/101675446/square.jpeg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/101675446/medium.jpeg",
-    "license": "CC-BY",
-    "attribution": "(c) Tim, some rights reserved (CC BY), uploaded by Tim"
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/46281238/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/46281238/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) Rich Kostecke, some rights reserved (CC BY-NC), uploaded by Rich Kostecke"
    }
   },
   {
