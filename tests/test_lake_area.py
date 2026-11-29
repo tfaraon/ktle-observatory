@@ -134,29 +134,71 @@ assert clipped["area_m2"] < full["area_m2"]
 assert clipped["n_cells"] == int(inside.sum())
 
 # ── Assemblage des scènes ────────────────────────────────────
+#
+# La couverture est une part du domaine : numérateur et dénominateur
+# doivent être des surfaces. Ils ne l'étaient pas. Le dénominateur
+# valait len(boundary), soit le nombre de sommets du polygone du
+# domaine, tandis que le numérateur comptait des mailles SWOT. Le
+# rapport montait jusqu'à 50 dans les données publiées et le drapeau
+# « passage partiel » ne se déclenchait presque jamais. Ce test passait
+# pourtant, parce qu'il fournissait lui-même un dénominateur plausible.
+
+DOMAIN = 9.0e9                      # 9000 km², ordre de grandeur du domaine
 
 scenes = [
-    {"area_m2": 400e6, "uncert_m2": 3e6, "n_cells": 40000, "covered_cells": 300},
-    {"area_m2": 510e6, "uncert_m2": 4e6, "n_cells": 51000, "covered_cells": 320},
+    {"area_m2": 400e6, "uncert_m2": 3e6, "n_cells": 40000, "covered_m2": 3.0e9},
+    {"area_m2": 510e6, "uncert_m2": 4e6, "n_cells": 51000, "covered_m2": 3.2e9},
 ]
-combo = la.combine_scenes(scenes, boundary_cells=625, min_coverage=0.15)
+combo = la.combine_scenes(scenes, domain_m2=DOMAIN, min_coverage=0.15)
 assert abs(combo["area_km2"] - 910.0) < 1e-6, combo
 # Somme quadratique : sqrt(3^2 + 4^2) = 5
 assert abs(combo["uncert_km2"] - 5.0) < 1e-6, combo
 assert combo["n_scenes"] == 2
 assert combo["partial"] is False
+assert abs(combo["coverage"] - 6.2 / 9.0) < 1e-4, combo
 
 # Passage partiel : signalé plutôt que lu comme un assèchement
 thin = [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000,
-         "covered_cells": 40}]
-partial = la.combine_scenes(thin, boundary_cells=625, min_coverage=0.15)
+         "covered_m2": 0.9e9}]
+partial = la.combine_scenes(thin, domain_m2=DOMAIN, min_coverage=0.15)
 assert partial["partial"] is True, partial
 assert partial["uncert_km2"] is None
-assert abs(partial["coverage"] - 40 / 625) < 1e-6
+assert abs(partial["coverage"] - 0.1) < 1e-4, partial
+
+# Le seuil se lit sur la couverture, et des deux côtés
+just_over = la.combine_scenes(
+    [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000,
+      "covered_m2": 0.16 * DOMAIN}], domain_m2=DOMAIN, min_coverage=0.15)
+assert just_over["partial"] is False, just_over
+
+# Une couverture est une fraction : jamais au-delà de 1, quoi qu'il
+# arrive aux arrondis de projection sur les bords du domaine
+over = la.combine_scenes(
+    [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000,
+      "covered_m2": 3 * DOMAIN}], domain_m2=DOMAIN, min_coverage=0.15)
+assert over["coverage"] <= 1.0, over
 
 # Sans emprise connue, aucune couverture ne peut être jugée
-unknown = la.combine_scenes(thin, boundary_cells=None)
+unknown = la.combine_scenes(thin, domain_m2=None)
 assert unknown["coverage"] is None and unknown["partial"] is False
+
+# ── Aire du domaine, le dénominateur ─────────────────────────
+#
+# Un carré d'un degré de côté sur l'équateur fait environ 111 km de
+# côté. L'erreur tolérée couvre la projection UTM, pas une confusion
+# d'unité, qui se verrait d'un facteur cent.
+
+square = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+a = la.polygon_area_m2(square, 31, south=False)
+assert 1.1e10 < a < 1.3e10, a / 1e6
+
+# L'orientation du polygone ne doit pas changer le signe de l'aire
+assert abs(la.polygon_area_m2(square[::-1], 31, south=False) - a) < 1.0
+
+# Près du lac, un carré de 0,5 degré est plus petit qu'à l'équateur
+near = [(137.0, -29.0), (137.5, -29.0), (137.5, -28.5), (137.0, -28.5)]
+b = la.polygon_area_m2(near, 53, south=True)
+assert 2.4e9 < b < 3.2e9, b / 1e6
 
 # ── Propagation d'incertitude (Eq. 10) ───────────────────────
 

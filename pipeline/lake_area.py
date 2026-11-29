@@ -178,6 +178,20 @@ def area_from_arrays(water_area, water_frac, qual=None, uncert=None,
 # Emprise du lac (remplace la contrainte optique Sentinel-3)
 # ------------------------------------------------------------------
 
+def polygon_area_m2(boundary, zone, south=True):
+    """Aire du polygone du domaine, en metres carres.
+
+    Le contour arrive en degres. Projete en UTM, la formule du lacet
+    donne son aire : c'est le denominateur de la couverture, le seul
+    qui soit homogene au numerateur, lequel mesure des mailles SWOT.
+    """
+    pts = np.asarray(boundary, dtype=float)
+    x, y = geo.lonlat_to_utm_array(pts[:, 0], pts[:, 1], zone, south)
+    if x is None:
+        return None
+    return float(abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))) / 2.0)
+
+
 def model_boundary(cfg):
     """Points du domaine Delft3D, en degres — l'emprise du lac.
 
@@ -326,7 +340,7 @@ def read_granule(path, boundary=None, params=None, zone=None, south=True,
             lake_zone = zone or geo.infer_zone(float(boundary[:, 0].mean()))
             if abs(gz - lake_zone) > 1:
                 return {"area_m2": 0.0, "uncert_m2": None, "n_cells": 0,
-                        "n_valid": 0, "covered_cells": 0}
+                        "n_valid": 0, "covered_cells": 0, "covered_m2": 0.0}
 
         x = _get(ds, "x")
         y = _get(ds, "y")
@@ -337,7 +351,7 @@ def read_granule(path, boundary=None, params=None, zone=None, south=True,
             ky = np.where((y >= ymin) & (y <= ymax))[0]
             if not kx.size or not ky.size:
                 return {"area_m2": 0.0, "uncert_m2": None, "n_cells": 0,
-                        "n_valid": 0, "covered_cells": 0}
+                        "n_valid": 0, "covered_cells": 0, "covered_m2": 0.0}
             sub_y = slice(int(ky[0]), int(ky[-1]) + 1)
             sub_x = slice(int(kx[0]), int(kx[-1]) + 1)
 
@@ -368,6 +382,14 @@ def read_granule(path, boundary=None, params=None, zone=None, south=True,
             max_qual=params["max_qual"],
             median_size=params["median_size"])
         result["covered_cells"] = covered
+        # La maille se mesure sur la grille du produit, qui existe en
+        # 100 et en 250 m : compter des mailles ne dirait pas la meme
+        # chose aux deux resolutions, mesurer leur surface si.
+        if covered and x is not None and y is not None and len(x) > 1 and len(y) > 1:
+            cell_m2 = abs(float(x[1] - x[0])) * abs(float(y[1] - y[0]))
+            result["covered_m2"] = covered * cell_m2
+        else:
+            result["covered_m2"] = 0.0
         if lon is not None:
             keep = water_mask(frac, qual,
                               frac_range=tuple(params["water_frac_range"]),
@@ -533,7 +555,7 @@ def granule_datetime(name):
     return datetime.strptime(m.group(1), "%Y%m%dT%H%M%S") if m else None
 
 
-def combine_scenes(scenes, boundary_cells=None, min_coverage=0.15):
+def combine_scenes(scenes, domain_m2=None, min_coverage=0.15):
     """Somme les scenes d'un meme passage.
 
     Les scenes du produit Raster ne se recouvrent pas (128 x 128 km),
@@ -545,18 +567,22 @@ def combine_scenes(scenes, boundary_cells=None, min_coverage=0.15):
     total = sum(s["area_m2"] for s in scenes)
     sig = [s["uncert_m2"] for s in scenes if s.get("uncert_m2") is not None]
     uncert = math.sqrt(sum(u ** 2 for u in sig)) if sig else None
-    covered = sum(s.get("covered_cells") or 0 for s in scenes)
+    covered_m2 = sum(s.get("covered_m2") or 0.0 for s in scenes)
 
+    # Couverture = part du domaine du modele reellement observee. Le
+    # denominateur a longtemps ete le nombre de sommets du polygone du
+    # domaine, si bien que le rapport montait jusqu'a 50 et que le
+    # drapeau « passage partiel » ne se declenchait presque jamais.
     coverage = None
-    if boundary_cells:
-        coverage = covered / float(boundary_cells)
+    if domain_m2:
+        coverage = min(covered_m2 / float(domain_m2), 1.0)
 
     return {
         "area_km2": round(total / 1e6, 3),
         "uncert_km2": round(uncert / 1e6, 3) if uncert is not None else None,
         "n_scenes": len(scenes),
         "n_cells": sum(s["n_cells"] for s in scenes),
-        "coverage": round(coverage, 3) if coverage is not None else None,
+        "coverage": round(coverage, 4) if coverage is not None else None,
         "partial": bool(coverage is not None and coverage < min_coverage),
     }
 
@@ -580,7 +606,7 @@ def load_area_cache(path):
     return cache if isinstance(cache, dict) else {}
 
 
-def cache_signature(acfg, boundary_cells, map_bounds, map_res):
+def cache_signature(acfg, domain_m2, map_bounds, map_res):
     """Ce qui, en changeant, invalide tout le cache.
 
     Un reglage de filtre ou une emprise differente change la surface de
@@ -591,7 +617,7 @@ def cache_signature(acfg, boundary_cells, map_bounds, map_res):
         "parameters": {k: acfg[k] for k in sorted(acfg)
                        if k in ("water_frac_range", "max_qual", "median_size",
                                 "resolution", "min_coverage", "boundary")},
-        "boundary_cells": boundary_cells,
+        "domain_m2": round(domain_m2) if domain_m2 else None,
         "map_bounds": list(map_bounds) if map_bounds else None,
         "map_resolution_m": map_res,
     }
@@ -662,11 +688,15 @@ def build(cfg, limit=None, out_path=OUT_FILE, rebuild=False,
         if boundary is None:
             print("Emprise du modèle indisponible : calcul sur le granule "
                   "entier, la surface sera surestimée.")
-    boundary_cells = len(boundary) if boundary is not None else None
-
     scfg = cfg.get("scenarios") or {}
     zone = scfg.get("utm_zone")
     south = scfg.get("southern_hemisphere", True)
+
+    domain_m2 = None
+    if boundary is not None:
+        domain_m2 = polygon_area_m2(
+            boundary, zone or geo.infer_zone(float(np.asarray(boundary)[:, 0].mean())),
+            south)
 
     map_bounds = boundary_bounds(boundary)
     map_res = float(acfg.get("map_resolution_m", 300.0))
@@ -681,7 +711,7 @@ def build(cfg, limit=None, out_path=OUT_FILE, rebuild=False,
     # par granule, donc c'est la journee qui est l'unite reutilisable.
     # Sans cela, chaque passage relit toute l'archive, et l'archive doit
     # rester montee en permanence.
-    signature = cache_signature(acfg, boundary_cells, map_bounds, map_res)
+    signature = cache_signature(acfg, domain_m2, map_bounds, map_res)
     # Avec --limit, la vue est volontairement partielle : ni relue ni
     # ecrite, pour qu'un essai rapide ne remplace pas la vraie serie.
     cache = {} if (rebuild or limit) else load_area_cache(cache_path)
@@ -770,7 +800,7 @@ def build(cfg, limit=None, out_path=OUT_FILE, rebuild=False,
     n_overlap = 0
     fresh = {}
     for day in sorted(by_date):
-        entry = combine_scenes(by_date[day], boundary_cells,
+        entry = combine_scenes(by_date[day], domain_m2,
                                acfg.get("min_coverage", 0.15))
         entry["date"] = day
         if day in maps:
