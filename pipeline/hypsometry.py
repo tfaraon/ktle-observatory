@@ -106,10 +106,18 @@ def bed_from_wave(path, wlvl):
 CACHE_FILE = ROOT / "data" / "bathymetry.npz"
 
 
-def _wave_entry(root=None):
-    """Premier scenario de l'index disposant d'une sortie WAVE."""
+def _wave_entry(root=None, required=True):
+    """Premier scenario de l'index disposant d'une sortie WAVE.
+
+    Avec required=False, rend None plutot que de s'arreter : l'index
+    designe des fichiers du disque externe des simulations, il n'est
+    pas versionne, et un appelant qui dispose deja de son cache n'a
+    aucun besoin de lui.
+    """
     index_path = (root or ROOT) / "data" / "scenarios.json"
     if not index_path.exists():
+        if not required:
+            return None
         raise SystemExit("Index absent : lancez pipeline/scenario_index.py")
     with open(index_path, "r", encoding="utf-8") as f:
         idx = json.load(f)
@@ -136,15 +144,27 @@ def load_bathymetry(cache_path=None, refresh=False):
     fichier WAVE, il est reconstruit.
     """
     cache_path = Path(cache_path or CACHE_FILE)
-    entry = _wave_entry()
-    key = entry["key"]
 
+    # Lire le cache avant l'index. Il porte sa propre cle source, donc
+    # il se suffit : aller d'abord chercher l'index rendait la
+    # bathymetrie inaccessible partout ou le disque des simulations ne
+    # l'est pas, alors que le cache est justement la pour en dispenser.
+    # C'est ce qui faisait echouer le rafraichissement SWOT chaque jour
+    # a l'etape Water extent, sur « Index absent », alors que
+    # data/bathymetry.npz etait bien present.
+    cached = None
     if cache_path.exists() and not refresh:
         with np.load(cache_path, allow_pickle=False) as npz:
-            if str(npz["source"]) == key:
-                return {"bed": npz["bed"], "areas": npz["areas"],
-                        "xv": npz["xv"], "yv": npz["yv"], "source": key,
-                        "cached": True}
+            cached = {"bed": npz["bed"], "areas": npz["areas"],
+                      "xv": npz["xv"], "yv": npz["yv"],
+                      "source": str(npz["source"]), "cached": True}
+
+    entry = _wave_entry(required=cached is None)
+    if entry is None:
+        return cached
+    key = entry["key"]
+    if cached is not None and cached["source"] == key:
+        return cached
 
     path = entry["files"]["wave"]
     if not Path(path).exists():

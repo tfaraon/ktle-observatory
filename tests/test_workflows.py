@@ -145,6 +145,21 @@ assert "state/*.json" in attrs, "l'état versionné doit avoir une règle de fus
 # zero — ou, pour les saisons, sauterait l'etape indefiniment.
 import subprocess                                  # noqa: E402
 
+# ── Entrees que la forge ne peut pas reconstituer ────────────
+#
+# Ces caches se fabriquent a partir d'une sortie Delft3D posee sur un
+# disque externe, designee par data/scenarios.json qui n'est pas
+# versionne. Un coureur ne les regenerera jamais : ignores, ils
+# manquent, et le rafraichissement SWOT s'arrete sur « Index absent »
+# tandis que la surface se calcule sur le granule entier. Les deux
+# symptomes ont tenu plus d'une semaine sans etre relies.
+for required in ("data/bathymetry.npz", "data/model_boundary.npz"):
+    ignored = subprocess.run(["git", "check-ignore", "-q", required],
+                             cwd=ROOT).returncode == 0
+    assert not ignored, (
+        f"{required} est une entree du pipeline mais .gitignore "
+        "l'exclut : la forge ne pourra pas la reconstituer")
+
 for text in texts.values():
     for cached in re.findall(r"git add -?f? ?(data/\w+\.json)", text):
         ignored = subprocess.run(["git", "check-ignore", "-q", cached],

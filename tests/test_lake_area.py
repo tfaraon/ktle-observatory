@@ -135,70 +135,74 @@ assert clipped["n_cells"] == int(inside.sum())
 
 # ── Assemblage des scènes ────────────────────────────────────
 #
-# La couverture est une part du domaine : numérateur et dénominateur
-# doivent être des surfaces. Ils ne l'étaient pas. Le dénominateur
-# valait len(boundary), soit le nombre de sommets du polygone du
-# domaine, tandis que le numérateur comptait des mailles SWOT. Le
-# rapport montait jusqu'à 50 dans les données publiées et le drapeau
-# « passage partiel » ne se déclenchait presque jamais. Ce test passait
-# pourtant, parce qu'il fournissait lui-même un dénominateur plausible.
+# La couverture est la part du domaine observée par un passage. Le
+# dénominateur a toujours été le nombre de nœuds de la grille du
+# modèle ; le numérateur, lui, comptait des mailles SWOT, bien plus
+# fines. Le rapport montait jusqu'à 50 dans les données publiées, le
+# drapeau « passage partiel » ne se déclenchait que deux fois sur cent
+# deux, et le CSV exportait cette valeur sous l'en-tête
+# coverage_fraction. Ce test passait pourtant, parce qu'il fournissait
+# lui-même un numérateur et un dénominateur homogènes.
 
-DOMAIN = 9.0e9                      # 9000 km², ordre de grandeur du domaine
+NODES = 625                         # nœuds du modèle dans l'emprise
 
 scenes = [
-    {"area_m2": 400e6, "uncert_m2": 3e6, "n_cells": 40000, "covered_m2": 3.0e9},
-    {"area_m2": 510e6, "uncert_m2": 4e6, "n_cells": 51000, "covered_m2": 3.2e9},
+    {"area_m2": 400e6, "uncert_m2": 3e6, "n_cells": 40000, "covered_cells": 300},
+    {"area_m2": 510e6, "uncert_m2": 4e6, "n_cells": 51000, "covered_cells": 320},
 ]
-combo = la.combine_scenes(scenes, domain_m2=DOMAIN, min_coverage=0.15)
+combo = la.combine_scenes(scenes, boundary_cells=NODES, min_coverage=0.15)
 assert abs(combo["area_km2"] - 910.0) < 1e-6, combo
 # Somme quadratique : sqrt(3^2 + 4^2) = 5
 assert abs(combo["uncert_km2"] - 5.0) < 1e-6, combo
 assert combo["n_scenes"] == 2
 assert combo["partial"] is False
-assert abs(combo["coverage"] - 6.2 / 9.0) < 1e-4, combo
+assert abs(combo["coverage"] - 620 / 625) < 1e-4, combo
 
 # Passage partiel : signalé plutôt que lu comme un assèchement
 thin = [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000,
-         "covered_m2": 0.9e9}]
-partial = la.combine_scenes(thin, domain_m2=DOMAIN, min_coverage=0.15)
+         "covered_cells": 40}]
+partial = la.combine_scenes(thin, boundary_cells=NODES, min_coverage=0.15)
 assert partial["partial"] is True, partial
 assert partial["uncert_km2"] is None
-assert abs(partial["coverage"] - 0.1) < 1e-4, partial
+assert abs(partial["coverage"] - 40 / 625) < 1e-6
 
-# Le seuil se lit sur la couverture, et des deux côtés
-just_over = la.combine_scenes(
-    [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000,
-      "covered_m2": 0.16 * DOMAIN}], domain_m2=DOMAIN, min_coverage=0.15)
-assert just_over["partial"] is False, just_over
-
-# Une couverture est une fraction : jamais au-delà de 1, quoi qu'il
-# arrive aux arrondis de projection sur les bords du domaine
+# Le seuil se lit des deux côtés
 over = la.combine_scenes(
-    [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000,
-      "covered_m2": 3 * DOMAIN}], domain_m2=DOMAIN, min_coverage=0.15)
-assert over["coverage"] <= 1.0, over
+    [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000, "covered_cells": 100}],
+    boundary_cells=NODES, min_coverage=0.15)
+assert over["partial"] is False, over
+
+# Une couverture est une fraction. Deux passages du même jour peuvent
+# voir les mêmes nœuds : leurs comptes s'ajoutent, le total non.
+both = la.combine_scenes(
+    [{"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000, "covered_cells": 500},
+     {"area_m2": 50e6, "uncert_m2": None, "n_cells": 5000, "covered_cells": 400}],
+    boundary_cells=NODES, min_coverage=0.15)
+assert both["coverage"] <= 1.0, both
 
 # Sans emprise connue, aucune couverture ne peut être jugée
-unknown = la.combine_scenes(thin, domain_m2=None)
+unknown = la.combine_scenes(thin, boundary_cells=None)
 assert unknown["coverage"] is None and unknown["partial"] is False
 
-# ── Aire du domaine, le dénominateur ─────────────────────────
+# ── Le numérateur compte des nœuds, pas des mailles ──────────
 #
-# Un carré d'un degré de côté sur l'équateur fait environ 111 km de
-# côté. L'erreur tolérée couvre la projection UTM, pas une confusion
-# d'unité, qui se verrait d'un facteur cent.
+# Une grille SWOT fine recouvrant quelques nœuds du modèle ne doit pas
+# produire une couverture supérieure à ces nœuds : c'était tout le
+# défaut.
 
-square = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
-a = la.polygon_area_m2(square, 31, south=False)
-assert 1.1e10 < a < 1.3e10, a / 1e6
-
-# L'orientation du polygone ne doit pas changer le signe de l'aire
-assert abs(la.polygon_area_m2(square[::-1], 31, south=False) - a) < 1.0
-
-# Près du lac, un carré de 0,5 degré est plus petit qu'à l'équateur
-near = [(137.0, -29.0), (137.5, -29.0), (137.5, -28.5), (137.0, -28.5)]
-b = la.polygon_area_m2(near, 53, south=True)
-assert 2.4e9 < b < 3.2e9, b / 1e6
+nodes = np.column_stack([np.repeat(np.linspace(137.0, 137.2, 5), 5),
+                         np.tile(np.linspace(-28.9, -28.7, 5), 5)])
+fine_lon, fine_lat = np.meshgrid(np.linspace(137.0, 137.2, 60),
+                                 np.linspace(-28.9, -28.7, 60))
+mask, idx, ok = la.inside_boundary(fine_lon, fine_lat, nodes, with_index=True)
+assert mask.shape == fine_lon.shape
+matched = int(np.unique(idx[ok]).size)
+assert matched <= len(nodes), (matched, len(nodes))
+assert matched > 0
+# Sans indices demandés, le comportement d'origine est conservé
+assert la.inside_boundary(fine_lon, fine_lat, nodes).shape == fine_lon.shape
+assert la.inside_boundary(fine_lon, fine_lat, None) is None
+assert la.inside_boundary(fine_lon, fine_lat, None, with_index=True) == (None, None, None)
 
 # ── Propagation d'incertitude (Eq. 10) ───────────────────────
 

@@ -50,6 +50,13 @@ Thumbs.db
 .idea/
 .vscode/
 data/*.npz
+# Deux exceptions. Ces caches ne sont pas regenerables sur un coureur :
+# les reconstituer demande une sortie Delft3D sur le disque externe des
+# simulations, et l'index qui la designe n'est pas versionne. Sans eux,
+# le rafraichissement SWOT s'arrete sur « Index absent » et la surface
+# se calcule sur le granule entier, surestimee.
+!data/bathymetry.npz
+!data/model_boundary.npz
 data/extent_maps/
 data/area_maps/
 data/diagnose/
