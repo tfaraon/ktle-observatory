@@ -153,6 +153,61 @@ with sync_playwright() as p:
     }""")
     check("aucun identifiant en double dans la page", not dup, dup)
 
+    # Une balise de structure jamais refermee ne casse rien : le
+    # navigateur repare, et l'element suivant se retrouve enfant de
+    # celui qui aurait du etre clos. C'est ainsi que la carte de
+    # surface en eau s'est retrouvee dans la grille du niveau d'eau,
+    # donc dans une colonne de 374 px au lieu des 1124 disponibles,
+    # avec un grand blanc a cote.
+    from html.parser import HTMLParser                    # noqa: E402
+
+    class Balance(HTMLParser):
+        WATCH = ("article", "section", "aside", "figure", "main", "nav")
+
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack, self.errors = [], []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in self.WATCH:
+                self.stack.append((tag, self.getpos()[0]))
+
+        def handle_endtag(self, tag):
+            if tag not in self.WATCH:
+                return
+            if not self.stack:
+                self.errors.append(f"</{tag}> en trop ligne {self.getpos()[0]}")
+            elif self.stack[-1][0] != tag:
+                open_tag, line = self.stack[-1]
+                self.errors.append(
+                    f"</{tag}> ligne {self.getpos()[0]} ferme un <{open_tag}> "
+                    f"ouvert ligne {line}")
+                self.stack.pop()
+            else:
+                self.stack.pop()
+
+    parser = Balance()
+    page_path = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
+    parser.feed(page_path.read_text(encoding="utf-8"))
+    unclosed = [f"<{t}> ligne {ln} jamais referme" for t, ln in parser.stack]
+    check("balises de structure equilibrees dans index.html",
+          not parser.errors and not unclosed, (parser.errors + unclosed)[:3])
+
+    # Et la consequence, mesuree : la carte de surface occupe toute la
+    # largeur du tableau de bord et non la colonne de la jauge.
+    pg.evaluate("""() => { const e = document.getElementById('area-card');
+        if (e) e.hidden = false; }""")
+    pg.wait_for_timeout(200)
+    widths = pg.evaluate("""() => {
+      const w = s => { const e = document.querySelector(s);
+        return e ? Math.round(e.getBoundingClientRect().width) : 0; };
+      return {aire: w('#area-card'), bord: w('.dashboard-body'),
+              jauge: w('.level-card')};
+    }""")
+    check("la carte de surface prend toute la largeur",
+          widths["aire"] > 0 and widths["aire"] >= widths["bord"] - 4
+          and widths["aire"] > widths["jauge"] * 2, widths)
+
     check("deux conteneurs de carte distincts",
           pg.evaluate("() => document.querySelectorAll('#map-sat, #map-hydro').length") == 2)
     check("plus de conteneur partage",
