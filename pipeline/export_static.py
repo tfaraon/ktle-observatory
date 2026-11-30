@@ -371,7 +371,7 @@ def build(cfg, out_dir=SITE, colors=64, limit=None, sample=40):
                  "catchment.js", "stories.js", "fauna_flora.js",
                  "inaturalist.js",
                  "catchment_live.js", "travel.js", "floods.js", "rain_to_lake.js",
-                 "lake_page.js", "country.js", "seasons.js", "group.js"):
+                 "lake_page.js", "country.js", "seasons.js", "group.js", "research_library.js"):
         shutil.copy(ROOT / "frontend" / name, out_dir / name)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 

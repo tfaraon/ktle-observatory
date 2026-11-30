@@ -17,6 +17,7 @@
     fieldVar: null,    // displayed Delft3D field
     fieldSource: null, // "wave" ou "flow"
     fieldLayer: null,  // vertical layer index
+    layerRequest: 0,
     fieldTime: null,   // time-step index
     modelLayer: "none", // none | currents | hsign | wlength | period
     satMap: null, extentRaster: null, extentOn: false,
@@ -36,7 +37,7 @@
     // n'est pas un nom d'onglet : sans entree ici, showTab ne reconnait
     // pas le nom et retombe sur l'accueil, barre d'onglets masquee.
     lastTab: { lake: "lake-overview", basin: "catchment",
-               science: "hydrodynamics", group: "group",
+               science: "resources", group: "group",
                nature: "natural-history", people: "country" },
     figures: null, showPlaceholders: true, wxMap: null,
     rain: null, rivers: null, rainMap: null, flowMap: null, rainOverlay: null, flowStations: null, rrView: "sum7",
@@ -1155,8 +1156,12 @@
     }
     if (origin.wind) {
       const w = origin.wind;
+      const time = bomDate(w.utc);
+      const utc = time && Number.isFinite(time.getTime())
+        ? ", " + time.toISOString().slice(0, 16).replace("T", " ") + " UTC" : "";
       bits.push(`wind ${w.station} (${w.wind_dir || "?"} `
         + `${w.wind_spd_kmh != null ? w.wind_spd_kmh.toFixed(0) : "?"} km/h`
+        + utc
         + `${w.stale ? ", last known reading" : ""})`);
     }
     if (origin.wlvl) {
@@ -1393,6 +1398,7 @@
     }
     const key = currentKey();
     if (!key) return;
+    const request = ++state.layerRequest;
 
     let d;
     try {
@@ -1400,6 +1406,7 @@
         ? await staticLayer(key)
         : await apiLayer(key);
     } catch (e) {
+      if (request !== state.layerRequest || key !== currentKey() || state.modelLayer === "none") return;
       clearModelLayer();
       // Le panneau des scénarios est loin sous la carte : le message
       // doit apparaître là où l'utilisateur regarde.
@@ -1408,6 +1415,7 @@
       setModelNote("Layer unavailable: " + e.message, true);
       return;
     }
+    if (request !== state.layerRequest || key !== currentKey() || state.modelLayer === "none") return;
     hideMapMessage();
 
     clearModelLayer();
@@ -1421,6 +1429,8 @@
       src, d.bounds, { opacity: 1, interactive: false }
     ).addTo(state.map);
 
+    d.scenario = state.scenario?.match.scenario;
+    d.collectionDate = state.manifest?.generated_at;
     state.modelData = d;
     setField(d);
     refreshDownloadButtons();
@@ -1671,6 +1681,7 @@
 
   async function loadScenario(query) {
     const body = $("scenario-body");
+    $("scenario-inputs").textContent = "";
     if (state.staticMode) return loadScenarioStatic(query, body);
     const qs = new URLSearchParams(query || {}).toString();
     let m;
@@ -1694,6 +1705,10 @@
 
   function renderScenario(body, m) {
     state.scenario = m;
+    const salinity = m.target.salinity;
+    const status = m.overrides?.salinity != null ? "selected" : "configured";
+    $("scenario-inputs").textContent = "Closest simulated scenario · " + originNote(m.origin, m.demo, m.at)
+      + (salinity == null ? "" : " · Salinity " + salinity + " g/L (" + status + ")");
     const { target, match, labels, units } = m;
     const params = match.scenario.params;
     const keys = ["wind_speed", "wind_dir", "wlvl", "salinity"]
@@ -1767,7 +1782,7 @@
   function updateTimeLabel() {
     const atNow = state.timeIdx >= state.timeline.length - 1;
     const d = bomToDate(state.timeline[state.timeIdx]);
-    $("tl-label").textContent = !d ? "—" : atNow ? "now"
+    $("tl-label").textContent = !d ? "—" : atNow ? "latest"
       : d.toLocaleString("en-GB", { weekday: "short", hour: "2-digit",
                                     minute: "2-digit", timeZone: "UTC" })
         + " UTC";
@@ -1868,6 +1883,7 @@
     };
 
     bind("dl-wse", () => Download.wseCSV(state.data), () => Boolean(state.data));
+    bind("dl-wse-meta", () => Download.wseMetadata(state.data), () => Boolean(state.data));
     bind("dl-weather", () => Download.weatherCSV(state.weather),
          () => Boolean(state.weather));
     bind("dl-area", () => Download.areaCSV(state.area),
@@ -1882,7 +1898,7 @@
       layerBtn.addEventListener("click", () => {
         if (!state.modelData) return;
         Download.save(Download.layerCSV(state.modelData,
-          state.scenario ? state.scenario.match.scenario : null));
+          state.modelData.scenario));
       });
     }
   }
@@ -1890,6 +1906,7 @@
   function refreshDownloadButtons() {
     const wse = $("dl-wse");
     if (wse) wse.disabled = !state.data;
+    $("dl-wse-meta").disabled = !state.data;
     const wx = $("dl-weather");
     if (wx) wx.disabled = !state.weather;
     const areaBtn = $("dl-area");
@@ -1920,7 +1937,10 @@
     hydrodynamics: "science",
     satellite: "science",
     methods: "science",
-    publications: "science",
+    publications: "group",
+    library: "library",
+    resources: "science",
+    "filling-2025": "lake",
     rainfall: "basin",
     weather: "basin",
     "natural-history": "nature",
@@ -1931,7 +1951,7 @@
     country: "people",
     culture: "people",
     stories: "people",
-    data: "people",
+    data: "science",
   };
   // Anciennes adresses, pour que les liens déjà partagés continuent de marcher
   const ALIASES = { observatory: "hydrodynamics", modelling: "hydrodynamics",
@@ -2006,7 +2026,7 @@
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
       const target = document.getElementById(a.getAttribute("href").slice(1));
-      if (!target) return;
+      if (!target || !box.contains(target)) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
       try { history.replaceState(null, "", a.getAttribute("href")); } catch (_) { /* ignore */ }
@@ -2041,6 +2061,11 @@
     });
 
     lazyPage(name);
+    if (name === "library") {
+      ResearchLibrary.init();
+      $("library-filters").reset();
+      $("library-filters").dispatchEvent(new Event("input"));
+    }
 
     // Leaflet et Plotly calculent leurs dimensions au moment du rendu :
     // masqués, ils mesurent zéro et restent figés au retour.
@@ -2059,7 +2084,7 @@
         const el = document.getElementById(anchor);
         if (el) el.scrollIntoView({ block: "start" });
       });
-    } else if (LAZY_PAGES[name] || name === "home") {
+    } else if (LAZY_PAGES[name] || ["home", "library", "filling-2025", "resources", "publications"].includes(name)) {
       window.scrollTo({ top: 0 });
     }
     if (name === "catchment" && state.catchmentMap) {
@@ -2110,6 +2135,14 @@
     const h = (hash || "").replace("#", "");
     if (!h) return false;
     const t = ALIASES[h] || h;
+    if (t === "library-geology") {
+      showTab("library");
+      const form = $("library-filters");
+      form.elements.topic.value = "Geology and climate";
+      form.dispatchEvent(new Event("input"));
+      history.replaceState(null, "", "#library-geology");
+      return true;
+    }
     if (SECTION_OF[t]) { showTab(t); return true; }
     for (const [name, spec] of Object.entries(LAZY_PAGES)) {
       if (spec.anchors.test(h)) { showTab(name, h); return true; }
@@ -2128,7 +2161,7 @@
         // d'onglet, sans quoi showTab retombe sur l'accueil.
         const first = document.querySelector(
           `.tabs[data-for="${section}"] .tab`);
-        showTab(state.lastTab[section]
+        showTab(section === "group" ? "group" : state.lastTab[section]
                 || (first && first.dataset.tab) || section);
       }));
     window.addEventListener("hashchange", () => route(location.hash));

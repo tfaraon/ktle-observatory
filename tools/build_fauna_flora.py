@@ -37,7 +37,7 @@ REFS = {
         None),
     "kingsford1993": ("Kingsford and Porter 1993", "Kingsford and Porter (1993)",
         "Kingsford, R.T. and Porter, J.L. (1993) Waterbirds of Lake Eyre, Australia. <i>Biological Conservation</i> 65, 141&ndash;151.",
-        None),
+        "https://doi.org/10.1016/0006-3207(93)90443-5"),
     "kingsford1999": ("Kingsford et al. 1999", "Kingsford et al. (1999)",
         "Kingsford, R.T., Curtin, A.L. and Porter, J. (1999) Water flows on Cooper Creek in arid Australia determine &lsquo;boom&rsquo; and &lsquo;bust&rsquo; periods for waterbirds. <i>Biological Conservation</i> 88, 231&ndash;248.",
         None),

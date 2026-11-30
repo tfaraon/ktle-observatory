@@ -46,7 +46,8 @@ def fake_process_file(file_path, lon, lat, buffer_size, wse_qual_filter, debug):
     if wse is None:
         return None
     date = datetime.strptime(name.split("_")[6][:15], "%Y%m%dT%H%M%S")
-    return {"date": date, "wse": wse, "filename": file_path,
+    return {**({"n_valid": 17} if name == NEW_FILE else {}),
+            "date": date, "wse": wse, "filename": file_path,
             "pass": "Unknown", "resolution": "Unknown", "tile": "Unknown"}
 
 fake_tools = types.ModuleType("SWOT_toolbox.SWOT_tools")
@@ -122,6 +123,8 @@ with tempfile.TemporaryDirectory() as td:
     assert source3["new_this_run"] == 1
     assert sites3[0]["latest"]["wse"] == -13.4
     assert sites3[0]["latest"]["date"].startswith("2025-07-14")
+    assert sites3[0]["series"][-1]["n_valid"] == 17
+    assert "n_valid" not in sites3[0]["series"][0]
     assert sites3[0]["stats"]["n"] == 5
 
     # ── Granules effaces : la serie survit ──────────────────

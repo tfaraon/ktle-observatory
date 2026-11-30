@@ -617,6 +617,7 @@ def extract_sites_incremental(cfg, rebuild=False, prune=False):
                     "size": os.path.getsize(path),
                     "date": res["date"].strftime(CACHE_DATE_FMT) if res else None,
                     "wse": float(res["wse"]) if res else None,
+                    "n_valid": res.get("n_valid") if res else None,
                 }
 
             done = 0
@@ -648,10 +649,11 @@ def extract_sites_incremental(cfg, rebuild=False, prune=False):
         for name, rec in select_records(known, on_disk):
             rows.append({
                 "date": datetime.strptime(rec["date"], CACHE_DATE_FMT),
+                "n_valid": rec.get("n_valid"),
                 "wse": rec["wse"], "filename": on_disk.get(name, name),
                 "pass": "Unknown", "resolution": "Unknown", "tile": "Unknown",
             })
-        df = pd.DataFrame(rows, columns=["date", "wse", "filename",
+        df = pd.DataFrame(rows, columns=["date", "wse", "filename", "n_valid",
                                          "pass", "resolution", "tile"])
         df = apply_post_filters(df, ex.get("filter_bound", False),
                                 ex.get("filter_outliers", False))
@@ -736,7 +738,13 @@ def dataframe_to_records(df, date_min=None, date_max=None, datum_offset=0.0):
     for _, row in df.iterrows():
         d = row["date"]
         iso = d.strftime(CACHE_DATE_FMT) if hasattr(d, "strftime") else str(d)
-        records.append({"date": iso, "wse": round(float(row["wse"]) + datum_offset, 3)})
+        record = {"date": iso, "wse": round(float(row["wse"]) + datum_offset, 3)}
+        count = row.get("n_valid")
+        if count is not None and math.isfinite(count):
+            record["n_valid"] = int(count)
+        if isinstance(row.get("filename"), str):
+            record["granule"] = os.path.basename(row["filename"])
+        records.append(record)
     return records
 
 
@@ -806,6 +814,15 @@ def write_payload(cfg, sites_out, demo, output=None, source=None):
         "lake": cfg["lake"],
         "datum_label": cfg.get("display", {}).get("datum_label", "WSE (m)"),
         "source": source,
+        "extraction": {
+            "product_collections_requested": (get_collections(cfg["download"])
+                                              if (cfg.get("download", {}).get("short_names")
+                                                  or cfg.get("download", {}).get("short_name")) else []),
+            "window_width_pixels": 2 * cfg.get("extraction", {}).get("buffer_size", 0) + 1,
+            "centre_pixel_wse_qual": cfg.get("extraction", {}).get("wse_qual_filter"),
+            "filter_outliers_iqr": cfg.get("extraction", {}).get("filter_outliers", False),
+            "filter_bound": cfg.get("extraction", {}).get("filter_bound", False),
+        },
         "sites": sites_out,
     }
 

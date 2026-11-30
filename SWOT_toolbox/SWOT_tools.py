@@ -298,15 +298,18 @@ def _process_file(file_path, lon, lat, buffer_size, wse_qual_filter, debug):
 
         # Extract WSE value
         if buffer_size > 0:
-            wse_value = swot_file.extract_area_mean('wse', lon, lat, buffer_size)
+            wse_value, n_valid = swot_file.extract_area_mean(
+                'wse', lon, lat, buffer_size, return_count=True)
         else:
             wse_value = swot_file.extract_point_val('wse', lon, lat)
+            n_valid = int(np.isfinite(wse_value))
 
         swot_file.close()
 
         if not np.isnan(wse_value):
             result['date'] = date
             result['wse'] = wse_value
+            result['n_valid'] = n_valid
             return result
         else:
             return None

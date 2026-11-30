@@ -309,6 +309,37 @@ with sync_playwright() as p:
     check("plus de couche Birds sur la carte partagée",
           pg.evaluate("() => !document.getElementById('birds-seg')"))
 
+    # Launch journeys on desktop and a narrow phone viewport.
+    for width in (1280, 390):
+        pg.set_viewport_size({"width": width, "height": 850})
+        pg.goto(BASE + "#home")
+        pg.get_by_role("link", name="Explore the research library").click()
+        pg.wait_for_function("!document.querySelector('#tab-library').hidden && document.querySelector('[name=topic]').value === ''")
+        pg.locator("#library-results li").first.wait_for()
+        results = pg.locator("#library-results li")
+        check(f"catalogue alimenté ({width}px)", results.count() > 70)
+        pg.locator('[name="query"]').fill("Cooper Creek")
+        pg.locator('[name="area"]').select_option("Tributary")
+        pg.locator('[name="type"]').select_option("Journal article")
+        check("recherche par lieu et filtres combinés",
+              any("Knighton" in item for item in results.all_text_contents()))
+        pg.locator('[name="query"]').fill("xyz-unmatched")
+        check("aucun résultat explicite", "No matching" in pg.locator("#library-count").inner_text())
+        pg.get_by_role("button", name="Clear filters").click()
+        pg.wait_for_function("document.querySelectorAll('#library-results li').length > 70")
+        check("catalogue sans débordement horizontal",
+              pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        pg.get_by_role("link", name="Suggest a publication or correction").click()
+        pg.locator("#tab-group a[href^='mailto:']").wait_for()
+        check("contact direct", pg.locator("#tab-group a[href^='mailto:']").is_visible())
+        pg.goto(BASE + "#filling-2025")
+        check("dossier et deux téléchargements",
+              pg.locator("#tab-filling-2025 a[download]").count() == 2)
+        pg.goto(BASE + "#natural-history")
+        pg.get_by_role("link", name="Browse geology and climate references").click()
+        pg.wait_for_function("""document.querySelector('[name="topic"]').value === "Geology and climate" """)
+        check("catalogue filtré depuis la géologie",
+              pg.locator('[name="topic"]').input_value() == "Geology and climate")
     real = [e for e in errors if "fetch" not in e.lower() and "json" not in e.lower()]
     check("aucune erreur JavaScript de navigation", not real, real[:3])
     b.close()

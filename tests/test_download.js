@@ -51,7 +51,7 @@ assert(wHeader.some((l) => l.includes("13x13")), "méthode absente");
 assert(!wHeader.some((l) => l.includes("WARNING")), "aucune donnée synthétique");
 
 const wCols = wl[wHeader.length];
-assert.strictEqual(wCols, "site,longitude,latitude,date_utc,wse_m");
+assert.strictEqual(wCols, "site,longitude,latitude,date_utc,wse_m,valid_pixels,source_granule");
 // Une ligne par observation, tous sites confondus
 const wData = wl.slice(wHeader.length + 1).filter((l) => l);
 assert.strictEqual(wData.length, 3);
@@ -252,3 +252,10 @@ assert(emptySea.text.includes("SILO"), "source absente du fichier vide");
 console.log("OK — export de la surface en eau : citation, DOI, réserve sur "
   + "les passages partiels et valeurs manquantes validés ; export saisonnier : "
   + "licence, convention des saisons, pondération et saisons tronquées.");
+
+const extracted = { ...wse, extraction: { window_width_pixels: 13 }, sites: [
+  { ...wse.sites[0], series: [{ date: "2025-07-01", wse: -13, n_valid: 4, granule: "example.nc" }] }
+]};
+assert(D.wseCSV(extracted).text.includes(",-13,4,example.nc"));
+assert.strictEqual(JSON.parse(D.wseMetadata(extracted).text).extraction_settings.window_width_pixels, 13);
+assert.strictEqual(JSON.parse(D.wseMetadata(wse).text).extraction_settings, null);

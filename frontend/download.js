@@ -40,25 +40,49 @@
     const rows = [];
     (data.sites || []).forEach((site) => {
       (site.series || []).forEach((r) => {
-        rows.push([site.name, site.lon, site.lat, r.date, r.wse]);
+        rows.push([site.name, site.lon, site.lat, r.date, r.wse, r.n_valid, r.granule]);
       });
     });
     return rows;
+  }
+
+  function wseMetadata(data) {
+    const metadata = {
+      snapshot_utc: data.generated_at || null, demo: Boolean(data.demo),
+      product: "NASA/CNES SWOT L2 HR Raster", datum: data.datum_label || null,
+      extraction_settings: data.extraction || null,
+      aggregation: "One window mean per retained raster and site, before any daily aggregation.",
+      pixel_count: "Finite WSE values in an accepted window. Blank for historical rows without counts.",
+      source_granule: "Original raster filename when retained. Use it to identify the input product and resolution.",
+      legacy_settings: data.extraction ? null : "Per-run settings not recorded. See the published reference method.",
+      method: "https://ktle-observatory.org/#me-swot",
+      citation: "https://ktle-observatory.org/#data",
+      sites: (data.sites || []).map(({name, lon, lat, datum_offset}) => ({
+        name, longitude: lon, latitude: lat, datum_offset_m: datum_offset ?? null
+      }))
+    };
+    return {name: "ktle_water_levels_" + stamp() + ".json",
+            mime: "application/json", text: JSON.stringify(metadata, null, 2)};
   }
 
   function wseCSV(data) {
     const meta = [
       "Kati Thanda-Lake Eyre observatory - water surface elevation",
       "Source: SWOT L2 HR Raster (NASA/CNES), " + (data.datum_label || "WSE (m)"),
-      "Extraction: mean over a 13x13 pixel window, wse_qual 0-2, "
-        + "IQR outlier filter",
-      "Dates are UTC; no observation means no valid SWOT pass, not a gap",
+      data.extraction ? "Extraction settings: " + JSON.stringify(data.extraction)
+        : "Legacy series: per-run settings unavailable. Observatory reference method: 13x13 pixel mean, centre-pixel wse_qual 0-2.",
+      "Aggregation: one window mean per retained raster and site. Timestamps can repeat.",
+      "Valid pixels: count contributing to each mean; blank when unavailable in historical records.",
+      "At least one usable pixel is needed for a mean. Rejected or unavailable observations have no row.",
+      "Processing and citation: https://ktle-observatory.org/#me-swot and https://ktle-observatory.org/#data",
+      "Data snapshot: " + (data.generated_at || "unrecorded"),
       "Generated: " + new Date().toISOString(),
     ];
+    for (const site of data.sites || []) meta.push(site.name + " datum offset (m): " + (site.datum_offset ?? "unrecorded"));
     if (data.demo) meta.push("WARNING: synthetic demonstration data");
     return {
       name: `ktle_water_levels_${stamp()}.csv`,
-      text: toCSV(["site", "longitude", "latitude", "date_utc", "wse_m"],
+      text: toCSV(["site", "longitude", "latitude", "date_utc", "wse_m", "valid_pixels", "source_granule"],
                   wseRows(data), meta),
     };
   }
@@ -185,6 +209,13 @@
       "Model: Delft3D-FLOW / SWAN, steady state",
       "Coordinates are WGS84 decimal degrees",
     ];
+    meta.push("Collection export: " + (d.collectionDate || "unversioned"));
+    meta.push("Data and citation: https://ktle-observatory.org/#data");
+    for (const axis of d.axes || []) {
+      const index = axis.values?.[axis.index] ?? (axis.index + 1);
+      meta.push(axis.kind + ": " + index + " of " + (axis.total || axis.size));
+    }
+    if (!(d.axes || []).some(axis => axis.kind === "time")) meta.push("Time: steady-state field");
     if (scenario) {
       meta.push("Scenario: " + scenario.key);
       const p = scenario.params || {};
@@ -231,8 +262,8 @@
 
   function save(file) {
     // The BOM keeps Excel from mangling non-ASCII characters.
-    const blob = new Blob(["\ufeff" + file.text],
-                          { type: "text/csv;charset=utf-8" });
+    const blob = new Blob([file.mime ? file.text : "\ufeff" + file.text],
+                          { type: file.mime || "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -243,7 +274,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const api = { toCSV, escapeCell, wseCSV, weatherCSV, areaCSV, seasonsCSV,
+  const api = { wseMetadata, toCSV, escapeCell, wseCSV, weatherCSV, areaCSV, seasonsCSV,
                 layerCSV, wseRows, weatherRows, areaRows, seasonsRows,
                 WEATHER_COLUMNS, SEASONS_COLUMNS, AREA_CITATION, slug, save };
 

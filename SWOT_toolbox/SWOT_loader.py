@@ -210,7 +210,7 @@ class SWOT_loader:
 
         return z
     
-    def extract_area_mean(self, variable, lon, lat, buffer_size):
+    def extract_area_mean(self, variable, lon, lat, buffer_size, *, return_count=False):
         """
         Extract the mean value of a variable in a square area around a point
         
@@ -302,6 +302,8 @@ class SWOT_loader:
         mean_value = np.nanmean(area_data)
         
 
+        if return_count:
+            return mean_value, int(np.count_nonzero(np.isfinite(area_data)))
         return mean_value
     
     def _find_nearest_index(self, array, value):

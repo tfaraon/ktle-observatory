@@ -20,6 +20,12 @@ OUT = Path(__file__).resolve().parent.parent / "frontend" / "natural_history.js"
 
 # cle : (forme courte, forme narrative, reference complete, lien)
 REFS = {
+    "marx2022": ("Marx et al. 2022", "Marx et al. (2022)",
+        "Marx, S.K. et al. (2022) Dust emissions from Kati Thanda-Lake Eyre: a review. <i>Transactions of the Royal Society of South Australia</i> 146, 168&ndash;206.",
+        "https://doi.org/10.1080/03721426.2022.2054918"),
+    "cohen2022": ("Cohen et al. 2022", "Cohen et al. (2022)",
+        "Cohen, T.J. et al. (2022) Late Quaternary climate change in Australia&rsquo;s arid interior: evidence from Kati Thanda&ndash;Lake Eyre. <i>Quaternary Science Reviews</i>, 107635.",
+        "https://doi.org/10.1016/j.quascirev.2022.107635"),
     "bonython1989": ("Bonython and Fraser 1989", "Bonython and Fraser (1989)",
         "Bonython, C.W. and Fraser, A.S. (eds) (1989) <i>The Great Filling of Lake Eyre in 1974</i>. Royal Geographical Society of Australasia, Adelaide.", None),
     "bye1978": ("Bye et al. 1978", "Bye et al. (1978)",
@@ -30,11 +36,13 @@ REFS = {
         "Cohen, T.J., Meyer, M.C. and May, J.-H. (2018) Identifying extreme pluvials in the last millennia using optical dating of single grains of quartz from shorelines on Australia&rsquo;s largest lake. <i>The Holocene</i>.",
         "https://doi.org/10.1177/0959683617715700"),
     "costelloe2003": ("Costelloe et al. 2003", "Costelloe et al. (2003)",
-        "Costelloe, J.F., Grayson, R.B., Argent, R.M. and McMahon, T.A. (2003) Modelling the flow regime of an arid zone floodplain river, Diamantina River, Australia. <i>Environmental Modelling &amp; Software</i> 18, 693&ndash;703.", None),
+        "Costelloe, J.F., Grayson, R.B., Argent, R.M. and McMahon, T.A. (2003) Modelling the flow regime of an arid zone floodplain river, Diamantina River, Australia. <i>Environmental Modelling &amp; Software</i> 18, 693&ndash;703.",
+        "https://doi.org/10.1016/S1364-8152(03)00071-9"),
     "croke1999": ("Croke et al. 1999", "Croke et al. (1999)",
         "Croke, J.C., Magee, J.W. and Wallensky, E.P. (1999) The role of the Australian monsoon in the western catchment of Lake Eyre, central Australia, during the last interglacial. <i>Quaternary International</i> 57&ndash;58, 71&ndash;80.", None),
     "devogel2004": ("DeVogel et al. 2004", "DeVogel et al. (2004)",
-        "DeVogel, S.B., Magee, J.W., Manley, W.F. and Miller, G.H. (2004) A GIS-based reconstruction of late Quaternary paleohydrology: Lake Eyre, arid central Australia. <i>Palaeogeography, Palaeoclimatology, Palaeoecology</i> 204, 1&ndash;13.", None),
+        "DeVogel, S.B., Magee, J.W., Manley, W.F. and Miller, G.H. (2004) A GIS-based reconstruction of late Quaternary paleohydrology: Lake Eyre, arid central Australia. <i>Palaeogeography, Palaeoclimatology, Palaeoecology</i> 204, 1&ndash;13.",
+        "https://doi.org/10.1016/S0031-0182(03)00690-4"),
     "dewpark": ("DEW n.d.a", "DEW (n.d.a)",
         "Department for Environment and Water, South Australia (n.d.a) Kati Thanda-Lake Eyre National Park. Park information.",
         "https://www.environment.sa.gov.au/parks/Find_a_Park/Browse_by_region/flinders-ranges-outback/kati-thanda-lake-eyre-national-park"),
@@ -58,7 +66,8 @@ REFS = {
     "keppel2013": ("Keppel et al. 2013", "Keppel et al. (2013)",
         "Keppel, M., Karlstrom, K., Love, A., Priestley, S., Wohling, D. and De Ritter, S. (eds) (2013) <i>Hydrogeological Framework of the Western Great Artesian Basin</i>, Volume 1. National Water Commission, Canberra.", None),
     "knighton1994": ("Knighton and Nanson 1994", "Knighton and Nanson (1994)",
-        "Knighton, A.D. and Nanson, G.C. (1994) Flow transmission along an arid zone anastomosing river, Cooper Creek, Australia. <i>Hydrological Processes</i> 8, 137&ndash;154.", None),
+        "Knighton, A.D. and Nanson, G.C. (1994) Flow transmission along an arid zone anastomosing river, Cooper Creek, Australia. <i>Hydrological Processes</i> 8, 137&ndash;154.",
+        "https://doi.org/10.1002/hyp.3360080205"),
     "kotwicki1986": ("Kotwicki 1986", "Kotwicki (1986)",
         "Kotwicki, V. (1986) <i>Floods of Lake Eyre</i>. Engineering and Water Supply Department, Adelaide.", None),
     "kotwicki1991": ("Kotwicki and Isdale 1991", "Kotwicki and Isdale (1991)",
@@ -145,6 +154,7 @@ SECTIONS = [
 "{fig:palaeo-lake-dieri|The extent of Lake Dieri, the deep lake that filled this basin during wetter phases, compared with the lake as it is today.}",
 ]),
 ("Water and climate", "nh-water", [
+"Sediments at Williams Point on Madigan Gulf preserve a record of earlier lake environments {c:cohen2022}. When parts of the lake and its margins dry, exposed sediments can supply windblown dust {c:marx2022}.",
 "Kati Thanda lies in the driest part of Australia, where rainfall averages little more than 120&nbsp;mm a year and varies greatly from one year to the next {c:keppel2013}. The basin&rsquo;s mean annual runoff, about 4&nbsp;km&sup3;, is the lowest of any major drainage basin in the world {c:kotwicki1995}, and almost all the water that reaches the lake has fallen far to the north, in the summer monsoon over Queensland.",
 "That water travels by two great river systems from the north-east, the Georgina, Diamantina and Warburton, and the Thomson, Barcoo and Cooper, and by smaller rivers such as the Neales and the Macumba from the west {c:habeck2014}; the Diamantina, continuing as the Warburton, is the main contributor {c:kotwicki1986}. Gradients are extraordinarily low, about 2.7&nbsp;&times;&nbsp;10<sup>&minus;4</sup> on the Diamantina {c:costelloe2003}, and the rivers spread into anabranching channels, waterholes and floodplains where much of their flow is lost; on Cooper Creek, above a threshold of about a quarter of the flow duration, transmission losses exceed three quarters of the flow {c:knighton1994}. Rain that fell in Queensland may therefore take weeks or months to reach the lake, and much of it never arrives.",
 "The Diamantina, which rises near Mount Isa and is joined in South Australia by the Georgina, flows into the State almost every year but often no further than Goyder Lagoon; it reaches the lake on average every two years, though often covering only a small part of its bed {c:badman1991a}. Cooper Creek, the largest of the rivers, seldom contributes much, because the lakes, swamps and broad floodplains of its lower course must fill first: its floods crossed the Birdsville Track ten times during the half century of the Kopperamanna and Killalpaninna missions, from 1866 to 1917, not once from 1918 to 1949, and nine times from 1951 to 1991, and between 1890 and 1991 they reached the lake eleven times, providing most of its water in 1950 {c:badman1991a}. From the south, the Frome rises near Mount Serle in the northern Flinders Ranges and passes Marree and Muloorina on its way to the lake, which it only occasionally reaches {c:badman1991a}.",
@@ -241,6 +251,14 @@ for var, filename, eyebrow, title, prefix, ids in PAGES:
                  f'{html.escape(url.replace("https://", ""))}</a>') if url else ""
         refs_html.append(f'<li id="{REF_PREFIX}{k}">{full}{extra}</li>')
 
+    guide = ""
+    if var == "NATURAL_HISTORY_HTML":
+        guide = ('<p>Ancient rivers, lake sediments and former shorelines record how this basin changed through time. '
+                 'Start with the landscape below, then follow the dated shorelines into the past.</p>'
+                 '<p>Start with <a href="#nhref-habeck2014">the basin overview</a>, '
+                 '<a href="#nhref-evans2024">the geological synthesis</a> and '
+                 '<a href="#nhref-cohen2018">the shoreline dating study</a>. '
+                 '<a href="#library-geology">Browse geology and climate references</a>.</p>')
     page = f"""<article class="panel nh-article">
 <div class="panel-head">
 <p class="eyebrow">{eyebrow}</p>
@@ -252,7 +270,7 @@ for var, filename, eyebrow, title, prefix, ids in PAGES:
 <ol>{''.join(toc)}</ol>
 </aside>
 <div class="nh-body prose-body">
-<p class="nh-acknowledgement">{ACK}</p>
+<p class="nh-acknowledgement">{ACK}</p>{guide}
 {''.join(body)}
 <section class="nh-section" id="{prefix}-references"><h3>References</h3>
 <ol class="nh-references">{''.join(refs_html)}</ol>

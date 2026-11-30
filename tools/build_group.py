@@ -92,10 +92,9 @@ STANDFIRST = (
 )
 
 CONTACT = (
-    "For questions about the measurements, the model or the data behind "
-    "any figure on this site, write to the corresponding author listed on "
-    'the <a href="#publications">Publications</a> page. Corrections to '
-    "this page, and to anything else published here, are welcome."
+    '<a href="mailto:t.faraon@unimelb.edu.au">Email Thomas Faraon</a> with a '
+    'title, DOI or link to suggest a reference, or identify the page to correct. '
+    'To suggest a research project, include its title, team, public link and a short description.'
 )
 
 
@@ -148,14 +147,20 @@ def render():
     return f"""<article class="panel group-page">
   <div class="panel-head">
     <p class="eyebrow">About</p>
-    <h2>Research group</h2>
+    <h2>Current research</h2>
   </div>
   <div class="prose-body">
     <p class="lede">{STANDFIRST}</p>
+    <h3>Satellite monitoring of lake filling</h3>
+    <p>How does water move from the basin into the southern bays? The observatory team combines satellite imagery and SWOT elevations to follow the <a href="#filling-2025">2025 filling</a>. Explore the <a href="#satellite">observations</a> and <a href="#me-swot">extraction method</a>.</p>
+    <h3>Wind-driven currents and waves</h3>
+    <p>How do wind and water level affect circulation? The team uses Delft3D-FLOW and SWAN to compare <a href="#hydrodynamics">model scenarios</a>. Read the <a href="#me-model">model description</a>.</p>
+    <p><a href="#publications">Our publications and outputs</a> · <a href="#gr-contact">Suggest a research project</a></p>
+    <h3>Research group</h3>
     <ul class="people">{people_html}</ul>
     <h3>Institutions</h3>
     <ul class="institutions">{inst_html}</ul>
-    <h3>Contact and corrections</h3>
+    <h3 id="gr-contact">Contact and corrections</h3>
     <p>{CONTACT}</p>
   </div>
 </article>"""

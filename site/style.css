@@ -1967,3 +1967,34 @@ nav.tabs, .subbar { max-width: calc(var(--page) - 56px); padding-left: 0; paddin
 }
 .extent-note:empty { display: none; }
 .extent-note.warn { color: var(--ochre); }
+
+/* Reading and data entry points share the site's existing typography. */
+.research-links, #library-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .85rem 1.3rem;
+}
+.research-links a { font-weight: 600; }
+#library-filters label { display: grid; gap: .25rem; max-width: 100%; }
+#library-filters input, #library-filters select, #library-filters button {
+  font: inherit; padding: .4rem .55rem; max-width: 100%;
+}
+#library-results li { margin: 0 0 1rem; overflow-wrap: anywhere; }
+#library-results li a { margin-right: 1rem; font-size: .92em; }
+#tab-library summary { cursor: pointer; padding: .45rem 0; }
+#tab-filling-2025 figure { margin: 1.3rem 0; }
+#tab-filling-2025 figure img { width: 100%; max-width: 46rem; height: auto; }
+#scenario-inputs:empty { display: none; }
+
+.case-map { position: relative; max-width: 46rem; }
+.case-map img { display: block; }
+.case-map .map-place {
+  position: absolute; transform: translateY(-50%); padding: 1px 4px;
+  background: rgba(255,255,255,.88); color: #182c31;
+  font: 600 clamp(.64rem, 1.3vw, .86rem)/1.35 system-ui, sans-serif;
+}
+.case-map .map-place::before {
+  content: ""; position: absolute; left: -3px; top: calc(50% - 3px);
+  width: 6px; height: 6px; background: #183944; border-radius: 50%;
+}

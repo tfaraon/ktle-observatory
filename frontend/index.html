@@ -9,8 +9,7 @@
   <meta property="og:site_name" content="Kati Thanda–Lake Eyre Observatory">
   <meta property="og:title" content="Kati Thanda–Lake Eyre Observatory">
   <meta property="og:description"
-        content="Satellite measurements, hydrodynamic models and natural history of Australia's
-                 terminal lake: water level and extent, rain over the basin, river flow, birds and plants.">
+        content="Discover the research on Kati Thanda–Lake Eyre and its basin, follow the 2025 filling, and explore satellite observations, wildlife records and models.">
   <meta property="og:url" content="https://ktle-observatory.org/">
   <meta property="og:image" content="https://ktle-observatory.org/img/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -41,10 +40,11 @@
     <nav class="sections" aria-label="Site">
       <button type="button" class="section-btn" data-section="lake">Lake</button>
       <button type="button" class="section-btn" data-section="basin">Basin</button>
-      <button type="button" class="section-btn" data-section="science">Science</button>
+      <button type="button" class="section-btn" data-section="library">Research library</button>
+      <button type="button" class="section-btn" data-section="science">Data and models</button>
       <button type="button" class="section-btn" data-section="nature">Natural history</button>
       <button type="button" class="section-btn" data-section="people">People and country</button>
-      <button type="button" class="section-btn" data-section="group">Research group</button>
+      <button type="button" class="section-btn" data-section="group">Current research</button>
     </nav>
   </header>
 
@@ -56,12 +56,13 @@
     <button class="tab" role="tab" data-tab="weather" aria-selected="false">Weather</button>
   </nav>
 
-  <nav class="tabs" id="science-tabs" data-for="science" role="tablist" aria-label="Science" hidden>
+  <nav class="tabs" id="science-tabs" data-for="science" role="tablist" aria-label="Data and models" hidden>
     <button class="tab" role="tab" data-tab="hydrology" aria-selected="false">Hydrological modelling</button>
     <button class="tab" role="tab" data-tab="hydrodynamics" aria-selected="false">Hydrodynamics and sediments</button>
     <button class="tab" role="tab" data-tab="satellite" aria-selected="false">Satellite imaging</button>
     <button class="tab" role="tab" data-tab="methods" aria-selected="false">Methods</button>
-    <button class="tab" role="tab" data-tab="publications" aria-selected="false">Publications</button>
+    <button class="tab" role="tab" data-tab="resources" aria-selected="false">Data overview</button>
+    <button class="tab" role="tab" data-tab="data" aria-selected="false">Data and citation</button>
   </nav>
 
   <nav class="tabs" id="nature-tabs" data-for="nature" role="tablist" aria-label="Natural history" hidden>
@@ -75,13 +76,13 @@
     <button class="tab" role="tab" data-tab="country" aria-selected="false">Country and people</button>
     <button class="tab" role="tab" data-tab="culture" aria-selected="false">Peoples</button>
     <button class="tab" role="tab" data-tab="stories" aria-selected="false">Stories</button>
-    <button class="tab" role="tab" data-tab="data" aria-selected="false">Data and citation</button>
   </nav>
 
   <div class="subbar" data-for="lake" hidden>
   <nav class="tabs" id="lake-tabs" role="tablist" aria-label="Lake">
       <button class="tab" role="tab" data-tab="lake-overview" aria-selected="false">The lake</button>
       <button class="tab" role="tab" data-tab="floods" aria-selected="false">Fillings</button>
+      <button class="tab" role="tab" data-tab="filling-2025" aria-selected="false">2025 filling</button>
     </nav>
     <div class="data-status">
       <span>Data updated <span id="generated-at">not yet</span></span>
@@ -177,6 +178,8 @@
           <span class="head-actions">
             <button type="button" id="dl-wse" class="dl-btn"
                     title="All sites, all observations, as CSV">Water levels</button>
+            <button id="dl-wse-meta" type="button" class="dl-btn">SWOT metadata (JSON)</button>
+            <a href="#data">Data and citation</a>
             <button type="button" id="dl-area" class="dl-btn" hidden
                     title="Surface water area, method of Rai et al. (2026)">Water area</button>
           </span>
@@ -192,6 +195,7 @@
             <h2>Lake water area</h2>
           </div>
           <button type="button" id="dl-area2" class="dl-btn">Download CSV</button>
+            <a href="#data">Data and citation</a>
         </div>
         <p id="extent-note" class="extent-note mono"></p>
         <div id="area-chart" class="chart"></div>
@@ -241,6 +245,7 @@
             </div>
           </div>
           <div class="map-wrap">
+            <p id="scenario-inputs" class="method-note" aria-live="polite"></p>
             <div id="map-hydro" class="map-pane" aria-label="Map of the modelled flow field"></div>
             <div id="map-message" class="map-message mono" hidden></div>
             <div id="map-readout" class="map-readout mono" hidden></div>
@@ -254,17 +259,18 @@
           <button type="button" id="tl-play" class="date-btn" aria-label="Play through time">▶</button>
           <input type="range" id="tl-range" min="0" max="0" step="1" value="0"
                  aria-label="Time of the observed conditions">
-          <span id="tl-label">now</span>
-          <button type="button" id="tl-now" class="date-btn active">Now</button>
+          <span id="tl-label">latest</span>
+          <button type="button" id="tl-now" class="date-btn active">Latest available inputs</button>
         </div>
         </article>
 <article class="panel model-card">
         <div class="panel-head scenario-head">
           <div>
-            <h2>Matching Delft3D scenario</h2>
+            <h2>Closest simulated scenario</h2>
           </div>
           <div class="scenario-actions">
             <button type="button" id="dl-layer" class="dl-btn" hidden>Download layer</button>
+            <a href="#data">Data and citation</a>
             <button type="button" id="scenario-reset" class="date-btn" hidden>Observed conditions</button>
           </div>
         </div>
@@ -284,10 +290,12 @@
             of its history and, when the rivers of its basin reach it, an inland sea for a while.
             This observatory follows its water from space, alongside its natural history, its
             catchment, its plants and animals, and the Aboriginal peoples whose country it is.</p>
+          <p>Explore what researchers have learned about the lake and its basin, read the studies, and use the observations behind them.</p>
+          <p class="research-links"><a href="#library">Explore the research library</a><a href="#resources">Explore lake data</a></p>
           <div id="lake-now" class="lake-now" aria-live="polite">
             <p>Reading the latest observations.</p>
           </div>
-          <p class="hero-actions"><a class="text-link" href="#modelling">Water levels and hydrodynamic models</a></p>
+          <p class="hero-actions"><a class="text-link" href="#filling-2025">Follow the 2025 lake filling</a></p>
         </div>
         <figure class="hero-plate">
           <div class="plate-frame">
@@ -305,15 +313,15 @@
       </div>
       <nav class="explore" aria-label="Parts of this site">
         <a class="explore-row" href="#lake-overview"><span class="explore-name">Lake</span>
-          <span class="explore-text">What Kati Thanda is, and the fillings it has known, from 1950 to the record flood of 2025.</span></a>
+          <span class="explore-text">What Kati Thanda is, and the fillings it has known, from 1950 to the filling of 2025.</span></a>
         <a class="explore-row" href="#catchment"><span class="explore-name">Basin</span>
           <span class="explore-text">The rivers of the Channel Country, the weeks the water takes to cross them, and the flow measured at the gauges still operating.</span></a>
-        <a class="explore-row" href="#methods"><span class="explore-name">Water</span>
+        <a class="explore-row" href="#resources"><span class="explore-name">Data and models</span>
           <span class="explore-text">How the lake is measured and modelled: SWOT levels and extent, Delft3D scenarios, rainfall over the basin and the weather stations.</span></a>
         <a class="explore-row" href="#natural-history"><span class="explore-name">Natural history</span>
           <span class="explore-text">Geology, deep time and climate, the plants and animals that live with flood and drought, and the birds reported this month.</span></a>
         <a class="explore-row" href="#country"><span class="explore-name">People and country</span>
-          <span class="explore-text">The peoples of the lake and its basin, the stories they have chosen to share, and how to use and cite this work.</span></a>
+          <span class="explore-text">The peoples of the lake and its basin, the stories they have chosen to share, and resources published by the communities themselves.</span></a>
       </nav>
     </section>
 
@@ -344,6 +352,7 @@
           <div class="head-actions">
             <button type="button" id="dl-weather" class="dl-btn"
                     title="Full local archive for every station, as CSV">Download CSV</button>
+            <a href="#data">Data and citation</a>
             <p id="weather-updated" class="weather-updated mono"></p>
           </div>
         </div>
@@ -372,18 +381,18 @@
     <section id="tab-data" class="tab-panel rr-page" role="tabpanel" hidden>
       <div class="rr-intro">
         <h2>Data and citation</h2>
-        <p>Everything shown here comes from openly licensed sources, and everything the site computes can be
+        <p>The observatory combines public observations with model output. Data products can be
           downloaded from the page that shows it. This page lists what those sources are, what their licences
           require, and how to cite the site itself.</p>
       </div>
 
       <section class="rr-block">
         <h3>Downloads</h3>
-        <p class="rr-note">Each dataset is exported as CSV from the page that displays it: water levels, weather
-          observations, water surface area and the model fields under
-          <a href="#modelling">The lake, Modelling</a>, and the model grids and current arrows for the scenario
-          on screen. Bird and community observations stay with the services that host them, linked from
-          <a href="#birds">Fauna and flora</a>.</p>
+        <p class="rr-note">Download <a href="#satellite">SWOT elevations and water area</a>,
+          <a href="#weather">weather observations</a>, <a href="#rainfall">basin rainfall</a> and
+          <a href="#hydrodynamics">model grids or current arrows</a> from their respective pages.
+          Keep the SWOT metadata JSON with the CSV. <a href="#birds">Bird records</a> and
+          <a href="#inaturalist">community observations</a> link to their original hosts.</p>
       </section>
 
       <section class="rr-block">
@@ -405,7 +414,7 @@
             <tr><td><a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a></td>
                 <td>Community observations of plants and animals</td><td>Each observation and photograph keeps its own licence, shown with it</td></tr>
             <tr><td>Delft3D-FLOW and SWAN model runs</td><td>Hydrodynamic scenarios of the lake</td>
-                <td>Produced for this work; cite the article below</td></tr>
+                <td>Faraon, T. (2026), Kati Thanda–Lake Eyre Observatory. Include the scenario identifier, field, and access date with the site citation below.</td></tr>
             <tr><td><a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> and OpenStreetMap</td>
                 <td>Base maps of the basin</td><td>CC BY-SA, and the Open Database Licence</td></tr>
           </tbody>
@@ -467,6 +476,7 @@
             <button type="button" class="seg-btn" data-seasons="anomaly">Departure from mean</button>
           </div>
           <button type="button" class="dl-btn" id="dl-seasons">Download CSV</button>
+            <a href="#data">Data and citation</a>
         </div>
         <div id="seasons-chart" class="rr-chart rr-chart-tall"></div>
         <p id="seasons-note" class="rr-note"></p>
@@ -638,14 +648,41 @@
 
     <section id="tab-methods" class="tab-panel prose" role="tabpanel" hidden></section>
 
+    <section id="tab-library" class="tab-panel prose" role="tabpanel" hidden>
+      <article class="panel"><div class="panel-head"><h2>Research library</h2></div><div class="prose-body"><p>Find papers, reports, books and public resources cited across the observatory. Open a subject link beside a reference to read it in context.</p>
+<h3>Start with a question</h3>
+<details><summary>How does water reach the lake?</summary><p>River water spreads across floodplains and channels on its journey inland. Follow <a href="#rain-to-lake">the route from rainfall to the lake</a>. Read <a href="#ctref-knighton1994">Knighton and Nanson</a> for flow transmission along Cooper Creek and <a href="#nhref-costelloe2003">Costelloe and colleagues</a> for the Diamantina. A related <a href="https://mssanz.org.au/MODSIM01/Vol%201/Costelloe.pdf">open conference paper (PDF)</a> explains the flood-routing model.</p></details>
+<details><summary>How do we know the lake was deeper?</summary><p>Shorelines above the modern lake preserve evidence of past high water. Start with <a href="#nhref-cohen2018">the dating of shoreline sands</a> and <a href="#nhref-devogel2004">a reconstruction of former lake extent</a>. At <a href="#nhref-cohen2022">Williams Point in Madigan Gulf</a>, sediment layers provide another record of lake conditions.</p></details>
+<details><summary>What happens to birds when the lake fills?</summary><p>Floodwater creates temporary feeding and breeding habitat. Start with <a href="#ffref-kingsford1993">the survey of Lake Eyre waterbirds</a> and <a href="#ffref-baxter2003">the account of banded stilt breeding in 2000</a>. Compare these studies with <a href="#birds">recent sightings</a>.</p></details>
+<details><summary>When does the lake become a source of dust?</summary><p>Exposed sediments can supply dust as the lake dries. Read the <a href="#nhref-marx2022">review of dust emissions</a> alongside <a href="#nhref-dulhunty1982">Dulhunty’s account of the lake-floor sediments</a>.</p></details>
+<h3>Search the catalogue</h3>
+<form id="library-filters"><label>Title, author or place<input name="query" type="search" placeholder="e.g. Cooper Creek"></label><label>Topic<select name="topic"><option value="">All</option></select></label><label>Study area<select name="area"><option value="">All</option></select></label><label>Document type<select name="type"><option value="">All</option></select></label><button type="reset">Clear filters</button></form><p id="library-count" role="status"></p><p><a href="#gr-contact">Suggest a publication or correction</a></p><ul id="library-results"></ul></div></article>
+    </section>
+    <section id="tab-resources" class="tab-panel prose" role="tabpanel" hidden>
+      <article class="panel"><div class="panel-head"><h2>Explore lake data</h2></div><div class="prose-body"><ul><li><a href="#satellite">Satellite water levels and extent</a> — inspect SWOT observations, compare sites and download the series.</li>
+<li><a href="#hydrodynamics">Hydrodynamics and sediments</a> — explore simulated currents and waves under selected conditions.</li>
+<li><a href="#weather">Weather stations</a> and <a href="#rainfall">basin rainfall</a> — trace atmospheric forcing.</li>
+<li><a href="#river-flow">River gauges</a> — follow measured flows upstream.</li></ul><p><a href="#methods">Methods</a> · <a href="#data">Sources, downloads and citation</a></p></div></article>
+    </section>
+    <section id="tab-filling-2025" class="tab-panel prose" role="tabpanel" hidden>
+      <article class="panel"><div class="panel-head"><h2>The 2025 filling of Kati Thanda–Lake Eyre</h2></div><div class="prose-body"><h3>From catchment rainfall to the Channel Country</h3><p>Late-March rainfall in 2025 sent floodwater through the inland river network. Follow the <a href="#catchment">basin map</a> and the <a href="#rain-to-lake">rainfall and routing chronology</a>.</p>
+<figure><div class="case-map"><img loading="lazy" src="img/figures/flood-2025-channel-country.jpg" alt="Satellite view of flooded channels and floodplains in the Channel Country"><span class="map-place" style="left:66.57%;top:52.62%">Windorah</span><span class="map-place" style="left:19.29%;top:60.00%">Birdsville</span><span class="map-place" style="left:44.43%;top:86.15%">Nappa Merrie</span></div><figcaption>Channel Country, April 2025. NASA Worldview, MODIS Terra. <a href="https://worldview.earthdata.nasa.gov/?v=138,-28.5,145,-22&amp;t=2025-04-10&amp;l=MODIS_Terra_CorrectedReflectance_Bands721">Explore the target scene for 2025-04-10</a>.</figcaption></figure>
+<h3>Two arrivals at the lake</h3><p>The observatory’s <a href="#fl-2025">event chronology and sources</a> place the first Warburton inflow in late April and the Cooper arrival in late June. The images document water present on their acquisition dates. Arrival timing comes from the wider sequence.</p>
+<figure><div class="case-map"><img loading="lazy" src="img/figures/flood-2025-lake.jpg" alt="Floodwater spreading across the northern lake bed"><span class="map-place" style="left:43.82%;top:58.04%">Belt Bay</span><span class="map-place" style="left:67.27%;top:89.58%">Marree</span></div><figcaption>Northern lake, May 2025. NASA Worldview, MODIS Terra. <a href="https://worldview.earthdata.nasa.gov/?v=135.1,-29.9,139.5,-27.5&amp;t=2025-05-21&amp;l=MODIS_Terra_CorrectedReflectance_Bands721">Explore the target scene for 2025-05-21</a>.</figcaption></figure>
+<h3>Follow the level at Belt Bay</h3><p>As water spread south, individual SWOT passes sampled the lake surface at Belt Bay. Explore the <a href="#satellite">levels, mapped extent and CSV downloads</a>, read the <a href="#me-swot">extraction method</a> or reproduce the figure below.</p>
+<figure><img loading="lazy" src="img/research/belt-bay-2025.png" alt="Individual 2025 SWOT elevations at Belt Bay by acquisition date"><figcaption>Belt Bay water surface elevation, 2025. Each point represents one retained observation. Gaps separate satellite acquisitions.</figcaption></figure>
+<p class="research-links"><a download href="img/research/belt-bay-2025.csv">Download the plotted observations</a><a download href="img/research/belt-bay-2025.ipynb">Download the plotting notebook</a></p>
+<p>Save both files together and run the notebook with Python and Matplotlib. <a href="#data">Sources and citation</a> · <a href="#library">Related literature</a></p></div></article>
+    </section>
     <section id="tab-publications" class="tab-panel prose" role="tabpanel" hidden>
       <article class="panel">
         <div class="panel-head">
-          <h2>Publications</h2>
+          <h2>Our publications and outputs</h2>
         </div>
         <div class="prose-body">
-          <p>Papers, conference contributions and datasets arising from
-          this work will be listed here.</p>
+          <p><a href="https://github.com/tfaraon/SWOT_WSE_Toolbox">SWOT WSE Toolbox</a> · Open-source software for extracting local water-level time series.</p>
+          <p><a href="#flref-faraon2026">Satellite observations of the 2025 filling</a> · Manuscript in preparation.</p>
+          <p><a href="#group">Research projects and contact</a> · <a href="#library">Browse research from all teams</a></p>
         </div>
       </article>
     </section>
@@ -698,6 +735,7 @@
   <script src="fauna_flora.js"></script>
   <script src="stories.js"></script>
   <script src="group.js"></script>
+  <script src="research_library.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

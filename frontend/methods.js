@@ -69,7 +69,10 @@ const METHODS_HTML = `
     a series can hold estimates from both grids. The window then covers
     different ground from one point to the next, and the series as
     published records neither the resolution of each estimate nor the
-    fraction of the window that contributed to it.</p>
+    fraction of the window that contributed to it. New extractions also report
+    the count of finite WSE pixels. Historical rows without a recorded count
+    leave this field blank. The CSV and its JSON metadata are available under
+    <a href="#satellite">Satellite imaging</a>.</p>
 
     <p> Two sites are extracted. <strong>Belt Bay</strong>
     (137.028&nbsp;&deg;E, 28.893&nbsp;&deg;S) contains the lowest point
