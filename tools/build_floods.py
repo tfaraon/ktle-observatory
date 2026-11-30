@@ -19,8 +19,8 @@ REFS = dict(refbuild.shared_refs([
 ]))
 REFS["faraon2026"] = (
     "Faraon et al. in preparation", "Faraon et al. (in preparation)",
-    "Faraon, T. et al. (in preparation) Using satellite imagery of the Lake Eyre basin to "
-    "understand hydrodynamics during the 2025 flood event.", None)
+    "Faraon, T. et al. (in preparation) Flood dynamics in a data-scarce arid catchment: satellite observations of the "
+    "2025 Kati Thanda–Lake Eyre flood.", None)
 
 STRIP = (
     '<nav class="fl-strip" aria-label="Fillings of the lake">'

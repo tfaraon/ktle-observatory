@@ -18,8 +18,8 @@ REFS = dict(refbuild.shared_refs([
 ]))
 REFS["faraon2026"] = (
     "Faraon et al. in preparation", "Faraon et al. (in preparation)",
-    "Faraon, T. et al. (in preparation) Using satellite imagery of the Lake Eyre basin to "
-    "understand hydrodynamics during the 2025 flood event.", None)
+    "Faraon, T. et al. (in preparation) Flood dynamics in a data-scarce arid catchment: satellite observations of the "
+    "2025 Kati Thanda–Lake Eyre flood.", None)
 REFS["bom2025"] = (
     "BOM 2025", "The Bureau of Meteorology (2025)",
     "Bureau of Meteorology (2025) Financial year climate and water statement 2024&ndash;25, "
@@ -67,7 +67,7 @@ SECTIONS = [
 "{c:faraon2026}. On the Cooper, the same event produced the highest discharge ever recorded, 814&nbsp;GL a "
 "day, on a floodplain up to 55&nbsp;km wide {c:rai2026b}.",
 "{fig:flood-2025-channel-country|Floodwaters filling channels, floodplains and interdunal corridors across the Channel Country in April 2025, on their way to the lake.}",
-"The first wave reached the lake on 29 April 2025, down the Warburton, about two months after the March "
+"The first wave reached the lake on 29 April 2025, down the Warburton, about one month after the late-March "
 "rain. Some 20&nbsp;km upstream of the lake bed the flow divided in two: the Warburton Groove to the west, "
 "which stayed confined to the centre of its channel and advanced at about 0.1&nbsp;m per second, and the "
 "Kalaweerina Groove to the east, which spread directly onto the lake bed, peaked some ten days later and "
@@ -77,11 +77,11 @@ SECTIONS = [
 "Cooper Creek began flowing into the lake around 28 June, two months after the Warburton and three after the "
 "rain that fed it, and its sediment plume built up steadily rather than arriving as a surge {c:faraon2026}. "
 "Once in the lake, the water stopped behaving like a river: under moderate westerly winds the waterline moved "
-"500 to 1,000&nbsp;m eastward in a single day, which the bathymetry converts into about 30&nbsp;cm of set-down "
+"about 500&nbsp;m eastward from 7 to 8 July, which the bathymetry converts into about 30&nbsp;cm of set-down "
 "in the west and 40&nbsp;cm of set-up in the east {c:faraon2026}.",
 "The lake then dried from September 2025 to January 2026. Belt Bay and Madigan Gulf alternated between "
 "connection and separation during November before parting for good around the 20th, after which their waters "
-"diverged in colour and salinity {c:faraon2026}. Counted from the March rain to that separation, the whole "
+"diverged in colour {c:faraon2026}. Counted from the March rain to that separation, the whole "
 "passage of one flood through the basin took some eight months.",
 ]),
 ]
