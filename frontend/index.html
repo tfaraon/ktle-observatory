@@ -24,9 +24,9 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -651,7 +651,7 @@
     <section id="tab-library" class="tab-panel prose" role="tabpanel" hidden>
       <article class="panel"><div class="panel-head"><h2>Research library</h2></div><div class="prose-body"><p>Find papers, reports, books and public resources cited across the observatory. Open a subject link beside a reference to read it in context.</p>
 <h3>Start with a question</h3>
-<details><summary>How does water reach the lake?</summary><p>River water spreads across floodplains and channels on its journey inland. Follow <a href="#rain-to-lake">the route from rainfall to the lake</a>. Read <a href="#ctref-knighton1994">Knighton and Nanson</a> for flow transmission along Cooper Creek and <a href="#nhref-costelloe2003">Costelloe and colleagues</a> for the Diamantina. A related <a href="https://mssanz.org.au/MODSIM01/Vol%201/Costelloe.pdf">open conference paper (PDF)</a> explains the flood-routing model.</p></details>
+<details open><summary>How does water reach the lake?</summary><p>River water spreads across floodplains and channels on its journey inland. Follow <a href="#rain-to-lake">the route from rainfall to the lake</a>. Read <a href="#ctref-knighton1994">Knighton and Nanson</a> for flow transmission along Cooper Creek and <a href="#nhref-costelloe2003">Costelloe and colleagues</a> for the Diamantina. A related <a href="https://mssanz.org.au/MODSIM01/Vol%201/Costelloe.pdf">open conference paper (PDF)</a> explains the flood-routing model.</p></details>
 <details><summary>How do we know the lake was deeper?</summary><p>Shorelines above the modern lake preserve evidence of past high water. Start with <a href="#nhref-cohen2018">the dating of shoreline sands</a> and <a href="#nhref-devogel2004">a reconstruction of former lake extent</a>. At <a href="#nhref-cohen2022">Williams Point in Madigan Gulf</a>, sediment layers provide another record of lake conditions.</p></details>
 <details><summary>What happens to birds when the lake fills?</summary><p>Floodwater creates temporary feeding and breeding habitat. Start with <a href="#ffref-kingsford1993">the survey of Lake Eyre waterbirds</a> and <a href="#ffref-baxter2003">the account of banded stilt breeding in 2000</a>. Compare these studies with <a href="#birds">recent sightings</a>.</p></details>
 <details><summary>When does the lake become a source of dust?</summary><p>Exposed sediments can supply dust as the lake dries. Read the <a href="#nhref-marx2022">review of dust emissions</a> alongside <a href="#nhref-dulhunty1982">Dulhunty’s account of the lake-floor sediments</a>.</p></details>
@@ -669,6 +669,10 @@
 <figure><div class="case-map"><img loading="lazy" src="img/figures/flood-2025-channel-country.jpg" alt="Satellite view of flooded channels and floodplains in the Channel Country"><span class="map-place" style="left:66.57%;top:52.62%">Windorah</span><span class="map-place" style="left:19.29%;top:60.00%">Birdsville</span><span class="map-place" style="left:44.43%;top:86.15%">Nappa Merrie</span></div><figcaption>Channel Country, April 2025. NASA Worldview, MODIS Terra. <a href="https://worldview.earthdata.nasa.gov/?v=138,-28.5,145,-22&amp;t=2025-04-10&amp;l=MODIS_Terra_CorrectedReflectance_Bands721">Explore the target scene for 2025-04-10</a>.</figcaption></figure>
 <h3>Two arrivals at the lake</h3><p>The observatory’s <a href="#fl-2025">event chronology and sources</a> place the first Warburton inflow in late April and the Cooper arrival in late June. The images document water present on their acquisition dates. Arrival timing comes from the wider sequence.</p>
 <figure><div class="case-map"><img loading="lazy" src="img/figures/flood-2025-lake.jpg" alt="Floodwater spreading across the northern lake bed"><span class="map-place" style="left:43.82%;top:58.04%">Belt Bay</span><span class="map-place" style="left:67.27%;top:89.58%">Marree</span></div><figcaption>Northern lake, May 2025. NASA Worldview, MODIS Terra. <a href="https://worldview.earthdata.nasa.gov/?v=135.1,-29.9,139.5,-27.5&amp;t=2025-05-21&amp;l=MODIS_Terra_CorrectedReflectance_Bands721">Explore the target scene for 2025-05-21</a>.</figcaption></figure>
+<h3>What the satellite sequence tells us</h3>
+<p><strong>Preliminary results from the <a href="#flref-faraon2026">manuscript in preparation</a>.</strong> The Warburton inflow reached the lake on 29 April. Cooper Creek arrived around 28 June. These dates refer to water reaching the lake, rather than peak discharge at upstream gauges.</p>
+<p>During a westerly wind event, the waterline shifted roughly 500 to 1,000 metres eastward in one day. Comparing that displacement with the bed topography gives estimated changes of about 0.30 m of set-down in the west and 0.40 m of set-up in the east. These estimates come from shoreline position and bathymetry.</p>
+<p>During recession, Belt Bay and Madigan Gulf repeatedly connected and separated in November. The image sequence places their sustained separation around 20 November 2025. <a href="#rl-2025">Read the full chronology and sources</a>.</p>
 <h3>Follow the level at Belt Bay</h3><p>As water spread south, individual SWOT passes sampled the lake surface at Belt Bay. Explore the <a href="#satellite">levels, mapped extent and CSV downloads</a>, read the <a href="#me-swot">extraction method</a> or reproduce the figure below.</p>
 <figure><img loading="lazy" src="img/research/belt-bay-2025.png" alt="Individual 2025 SWOT elevations at Belt Bay by acquisition date"><figcaption>Belt Bay water surface elevation, 2025. Each point represents one retained observation. Gaps separate satellite acquisitions.</figcaption></figure>
 <p class="research-links"><a download href="img/research/belt-bay-2025.csv">Download the plotted observations</a><a download href="img/research/belt-bay-2025.ipynb">Download the plotting notebook</a></p>
@@ -680,8 +684,12 @@
           <h2>Our publications and outputs</h2>
         </div>
         <div class="prose-body">
-          <p><a href="https://github.com/tfaraon/SWOT_WSE_Toolbox">SWOT WSE Toolbox</a> · Open-source software for extracting local water-level time series.</p>
-          <p><a href="#flref-faraon2026">Satellite observations of the 2025 filling</a> · Manuscript in preparation.</p>
+          <h3>SWOT WSE Toolbox</h3>
+          <p>Extract a local water-level time series from SWOT raster observations at a point of interest. Use the toolbox to examine satellite measurements in ungauged lakes and wetlands. The <a href="#me-swot">observatory method</a> describes how the series shown here were calculated.</p>
+          <p><a href="https://github.com/tfaraon/SWOT_WSE_Toolbox">Open the toolbox and its documentation</a> · <a href="#satellite">Explore the water-level series</a></p>
+          <h3>Lake simulations</h3><p>The observatory makes precomputed flow and wave fields available for specified wind and lake conditions. Select a scenario to inspect its fields, then use its identifier and parameters when citing an export.</p>
+          <p><a href="#hydrodynamics">Explore simulated currents and waves</a> · <a href="#data">How to cite an export</a></p>
+          <h3>The 2025 lake filling</h3><p><a href="#filling-2025">Read the observations and preliminary results</a>. The <a href="#flref-faraon2026">associated manuscript</a> is in preparation.</p>
           <p><a href="#group">Research projects and contact</a> · <a href="#library">Browse research from all teams</a></p>
         </div>
       </article>
@@ -692,21 +700,23 @@
           <h2>Hydrological modelling</h2>
         </div>
         <div class="prose-body">
-          <p>How rain falling across the Lake Eyre Basin becomes flow in
-          the channels, and how much of it reaches the lake. This work is
-          under way and nothing is published here yet.</p>
-          <p>Until it is, <a href="#rain-to-lake">From rain to lake</a>
-          follows a flood down the Channel Country from the gauges, and
-          <a href="#river-flow">River flow</a> shows what the rivers are
-          doing now.</p>
-          <p class="method-links">The <a href="#methods">Methods</a> page
-          documents what the site computes today, including where the
-          approximations lie.</p>
+          <h3>How much rainfall reaches the lake?</h3>
+          <p>Rain over the upper basin can raise rivers hundreds of kilometres from the lake. Along the way, water is stored in channels, waterholes and floodplains. Rainfall totals alone therefore give an incomplete picture of lake inflow.</p>
+          <h3>Follow the measurements</h3>
+          <ol><li>Use <a href="#rainfall">basin rainfall</a> to locate the wet period.</li>
+          <li>Check <a href="#river-flow">river gauges</a> to see when flow changed at an upstream station.</li>
+          <li>Compare the timing with <a href="#satellite">lake levels and extent</a>. Individual satellite passes sample particular dates and locations.</li></ol>
+          <p>The <a href="#rain-to-lake">From rain to lake</a> page compares the timing of these records. A lag between two series alone cannot establish the volume delivered to the lake.</p>
+          <h3>Read the research</h3><p>Read <a href="#ctref-knighton1994">Knighton and Nanson on Cooper Creek</a> for flow transmission along an anastomosing river, and <a href="#nhref-costelloe2003">Costelloe and colleagues on the Diamantina</a> for a floodplain flow model.</p>
         </div>
       </article>
     </section>
 
-    <section id="tab-group" class="tab-panel prose" role="tabpanel" hidden></section>
+    <section id="tab-group" class="tab-panel prose" role="tabpanel" hidden>
+      <article class="panel"><div class="panel-head"><h2>Current research</h2></div>
+      <div class="prose-body"><p>Explore the team's work on <a href="#satellite">satellite water levels</a> and <a href="#hydrodynamics">wind-driven currents and waves</a>.</p>
+      <p><a href="#publications">Our publications and outputs</a> · <a href="mailto:t.faraon@unimelb.edu.au">Contact Thomas Faraon</a></p></div></article>
+    </section>
   </main>
 
   <footer class="site-footer mono">
@@ -724,8 +734,8 @@
   <script src="catchment_live.js"></script>
   <script src="travel.js"></script>
   <script src="seasons.js"></script>
-  <script src="floods.js"></script>
-  <script src="rain_to_lake.js"></script>
+  <script src="floods.js?v=research-2025-3"></script>
+  <script src="rain_to_lake.js?v=research-2025-3"></script>
   <script src="lake_page.js"></script>
   <script src="country.js"></script>
   <script src="methods.js"></script>
@@ -734,8 +744,8 @@
   <script src="catchment.js"></script>
   <script src="fauna_flora.js"></script>
   <script src="stories.js"></script>
-  <script src="group.js"></script>
-  <script src="research_library.js"></script>
-  <script src="app.js"></script>
+  <script src="group.js?v=research-2025-3"></script>
+  <script src="research_library.js?v=research-2025-3"></script>
+  <script src="app.js?v=research-2025-3"></script>
 </body>
 </html>

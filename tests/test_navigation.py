@@ -229,7 +229,7 @@ with sync_playwright() as p:
 
     pg.goto(BASE + "#hydrology"); pg.wait_for_timeout(300)
     s = state(pg)
-    check("Hydrological modelling, encore vide",
+    check("Hydrological modelling",
           s["panel"] == ["tab-hydrology"] and s["navs"] == ["science"], s)
     pg.goto(BASE + "#group"); pg.wait_for_timeout(400)
     s = state(pg)
@@ -309,6 +309,15 @@ with sync_playwright() as p:
     check("plus de couche Birds sur la carte partagée",
           pg.evaluate("() => !document.getElementById('birds-seg')"))
 
+    for panel, link in [("group", "Our publications and outputs"),
+                        ("resources", "River gauges"),
+                        ("hydrology", "Knighton and Nanson on Cooper Creek"),
+                        ("publications", "Open the toolbox and its documentation")]:
+        pg.goto(BASE + "#" + panel)
+        target = pg.locator("#tab-" + panel).get_by_role("link", name=link, exact=True)
+        target.wait_for()
+        check("contenu lisible dans " + panel, target.is_visible())
+
     # Launch journeys on desktop and a narrow phone viewport.
     for width in (1280, 390):
         pg.set_viewport_size({"width": width, "height": 850})
@@ -333,6 +342,7 @@ with sync_playwright() as p:
         pg.locator("#tab-group a[href^='mailto:']").wait_for()
         check("contact direct", pg.locator("#tab-group a[href^='mailto:']").is_visible())
         pg.goto(BASE + "#filling-2025")
+        pg.get_by_text("What the satellite sequence tells us", exact=True).wait_for()
         check("dossier et deux téléchargements",
               pg.locator("#tab-filling-2025 a[download]").count() == 2)
         pg.goto(BASE + "#natural-history")

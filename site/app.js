@@ -2016,6 +2016,7 @@
     if (!spec || state.loadedPages[name]) return;
     const box = $("tab-" + name);
     const html = spec.html();
+    if (html === null && box.firstElementChild) return;
     box.innerHTML = html !== null ? html
       : '<article class="panel"><div class="prose-body">'
         + "<p>This content is unavailable.</p></div></article>";
@@ -2062,7 +2063,8 @@
 
     lazyPage(name);
     if (name === "library") {
-      ResearchLibrary.init();
+      if (typeof ResearchLibrary !== "undefined") ResearchLibrary.init();
+      else $("library-count").textContent = "The catalogue could not load. The reading guides above link to the references.";
       $("library-filters").reset();
       $("library-filters").dispatchEvent(new Event("input"));
     }
@@ -3365,9 +3367,9 @@
     loadIndependentData(true);
   }
 
+  // The page markup is already parsed here. Open reading tabs while map libraries load.
+  wireTabs();
   document.addEventListener("DOMContentLoaded", () => {
-    // Les onglets fonctionnent même si les données manquent
-    wireTabs();
     wireDownloads();
     wireRainRivers();
     wireZoom();

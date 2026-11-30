@@ -83,7 +83,7 @@ finally:
 
 # ── Cablage dans la page ────────────────────────────────────
 html = (ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
-check("group.js chargé par index.html", 'src="group.js"' in html)
+check("group.js chargé par index.html", re.search(r'src="group\.js(?:\?[^"]*)?"', html) is not None)
 check("panneau tab-group présent", 'id="tab-group"' in html)
 check("Research group est une partie, pas un onglet de Science",
       'data-section="group"' in html and 'data-tab="group"' not in html)

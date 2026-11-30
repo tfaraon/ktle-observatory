@@ -228,9 +228,9 @@ ex.ROOT = _real_root
 import re                                        # noqa: E402
 
 source = (_real_root / "pipeline" / "export_static.py").read_text(encoding="utf-8")
-listed = set(re.findall(r'"([\w.]+\.js)"', source))
+listed = set(re.findall(r'"([\w.]+\.js)(?:\?[^"]*)?"', source))
 page = (_real_root / "frontend" / "index.html").read_text(encoding="utf-8")
-wanted = {m for m in re.findall(r'<script src="([\w.]+\.js)"', page)}
+wanted = {m for m in re.findall(r'<script src="([\w.]+\.js)(?:\?[^"]*)?"', page)}
 missing = sorted(wanted - listed)
 assert not missing, f"scripts de index.html absents de l'export statique : {missing}"
 for name in sorted(wanted):
