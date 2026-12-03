@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T16:23:47Z",
+ "fetched_at": "2026-12-03T20:42:47Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -1817,7 +1817,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/9728129/square.jpeg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/9728129/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Adam Yates, some rights reserved (CC BY-NC), uploaded by Adam Yates"
+    "attribution": "(c) Adam Yates, bazı hakları saklıdır (CC BY-NC), yükleyen: Adam Yates"
    }
   },
   {
