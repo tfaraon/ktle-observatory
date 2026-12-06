@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T03:41:52+00:00",
+ "generated": "2026-12-06T03:19:03+00:00",
  "source": "SILO monthly rainfall grids, Queensland Government, CC BY 4.0",
  "licence": "CC BY 4.0",
  "url": "https://www.longpaddock.qld.gov.au/silo/",
@@ -1206,11 +1206,11 @@
   },
   {
    "year": 2026,
-   "warm_mm": 84.6,
+   "warm_mm": 84.4,
    "warm_months": 2,
    "cool_mm": 91.4,
    "cool_months": 6,
-   "total_mm": 176.0,
+   "total_mm": 175.8,
    "complete": false
   }
  ],
