@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T01:52:37Z",
+ "fetched_at": "2026-12-07T02:02:03Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -14,7 +14,7 @@
  },
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
-  "observations": 2793,
+  "observations": 2794,
   "species": 598,
   "observers": 320
  },
@@ -43,6 +43,31 @@
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/769329787/medium.jpg",
     "license": "CC-BY-NC",
     "attribution": "(c) wanabecologist, some rights reserved (CC BY-NC)"
+   }
+  },
+  {
+   "id": 418987850,
+   "url": "https://www.inaturalist.org/observations/418987850",
+   "observed_on": "2026-11-28",
+   "quality": "research",
+   "taxon": {
+    "name": "Amytornis modestus indulkanna",
+    "common": "Oodnadatta Thick-billed Grasswren",
+    "rank": "subspecies",
+    "group": "Aves"
+   },
+   "guess": "Oodnadatta Thick-billed Grasswren",
+   "observer": "philby101",
+   "obscured": false,
+   "coords": [
+    -29.0412,
+    137.18
+   ],
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/772051757/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/772051757/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) Phil Barron, some rights reserved (CC BY-NC)"
    }
   },
   {
@@ -574,26 +599,6 @@
     138.0606
    ],
    "photo": null
-  },
-  {
-   "id": 417194307,
-   "url": "https://www.inaturalist.org/observations/417194307",
-   "observed_on": "2026-11-17",
-   "quality": "research",
-   "taxon": {
-    "name": "Todiramphus pyrrhopygius",
-    "common": "Red-backed Kingfisher",
-    "rank": "species",
-    "group": "Aves"
-   },
-   "guess": "Red-backed Kingfisher",
-   "observer": "mhiggs02",
-   "obscured": false,
-   "coords": [
-    -29.6488,
-    138.0633
-   ],
-   "photo": null
   }
  ],
  "species": [
@@ -872,6 +877,23 @@
    }
   },
   {
+   "count": 20,
+   "taxon_id": 509111,
+   "url": "https://www.inaturalist.org/taxa/509111",
+   "taxon": {
+    "name": "Amytornis modestus",
+    "common": "Thick-billed Grasswren",
+    "rank": "species",
+    "group": "Aves"
+   },
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/260929893/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/260929893/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) Steve Murray, some rights reserved (CC BY-NC), uploaded by Steve Murray"
+   }
+  },
+  {
    "count": 19,
    "taxon_id": 20504,
    "url": "https://www.inaturalist.org/taxa/20504",
@@ -886,23 +908,6 @@
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/187562017/medium.jpg",
     "license": "CC-BY-NC",
     "attribution": "(c) David Cook, some rights reserved (CC BY-NC)"
-   }
-  },
-  {
-   "count": 19,
-   "taxon_id": 509111,
-   "url": "https://www.inaturalist.org/taxa/509111",
-   "taxon": {
-    "name": "Amytornis modestus",
-    "common": "Thick-billed Grasswren",
-    "rank": "species",
-    "group": "Aves"
-   },
-   "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/260929893/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/260929893/medium.jpg",
-    "license": "CC-BY-NC",
-    "attribution": "(c) Steve Murray, bazı hakları saklıdır (CC BY-NC), yükleyen: Steve Murray"
    }
   },
   {
@@ -3382,7 +3387,12 @@
     "rank": "species",
     "group": "Aves"
    },
-   "photo": null
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/409064183/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/409064183/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) Caiden, some rights reserved (CC BY-NC), uploaded by Caiden"
+   }
   },
   {
    "count": 3,
