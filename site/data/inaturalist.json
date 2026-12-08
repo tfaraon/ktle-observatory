@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T02:02:03Z",
+ "fetched_at": "2026-12-08T06:52:54Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -15,7 +15,7 @@
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
   "observations": 2794,
-  "species": 598,
+  "species": 599,
   "observers": 320
  },
  "top_species": 12,
@@ -3488,7 +3488,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/311734447/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/311734447/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Tom Hunt, bazı hakları saklıdır (CC BY-NC), yükleyen: Tom Hunt"
+    "attribution": "(c) Tom Hunt, some rights reserved (CC BY-NC), uploaded by Tom Hunt"
    }
   },
   {
@@ -4216,7 +4216,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/287416994/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/287416994/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) John Bromilow, algunos derechos reservados (CC BY-NC), subido por John Bromilow"
+    "attribution": "(c) John Bromilow, some rights reserved (CC BY-NC), uploaded by John Bromilow"
    }
   },
   {
