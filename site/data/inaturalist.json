@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-08T06:52:54Z",
+ "fetched_at": "2026-12-09T04:59:57Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -14,8 +14,8 @@
  },
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
-  "observations": 2794,
-  "species": 599,
+  "observations": 2795,
+  "species": 600,
   "observers": 320
  },
  "top_species": 12,
@@ -921,10 +921,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/332277464/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/332277464/medium.jpg",
-    "license": "CC-BY-NC",
-    "attribution": "(c) Charles Dove, some rights reserved (CC BY-NC), uploaded by Charles Dove"
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/440255271/square.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/440255271/medium.jpeg",
+    "license": "CC-BY",
+    "attribution": "(c) William Harland, some rights reserved (CC BY), uploaded by William Harland"
    }
   },
   {
@@ -2389,10 +2389,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/422869386/square.jpeg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/422869386/medium.jpeg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/246358000/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/246358000/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) jo2023, some rights reserved (CC BY-NC)"
+    "attribution": "(c) rosewise, some rights reserved (CC BY-NC), uploaded by rosewise"
    }
   },
   {
@@ -3371,10 +3371,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/554144697/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/554144697/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/91751453/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/91751453/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Janne Kearney, some rights reserved (CC BY-NC), uploaded by Janne Kearney"
+    "attribution": "(c) Stephen Downes, some rights reserved (CC BY-NC), uploaded by Stephen Downes"
    }
   },
   {
