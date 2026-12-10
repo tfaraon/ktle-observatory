@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T23:01:48Z",
+ "generated_at": "2026-12-10T02:53:54Z",
  "method": "SWOT water level intersected with the Delft3D bathymetry; only the pool hydraulically connected to the low point is retained",
  "note": "SWOT measures elevation reliably; its per-pixel water classification is not robust over a salt playa, so the extent is derived from the level rather than read from the radar",
  "datum_note": "Bathymetry is AHD, SWOT levels are EGM2008 — scenarios.wlvl_offset applied: +0.00 m",
@@ -423,6 +423,24 @@
    "n_obs": 2,
    "n_cells": 12408,
    "map": "extent_maps/2026-11-07.png"
+  },
+  {
+   "date": "2026-11-26",
+   "level_m": -13.486,
+   "area_km2": 2814.0,
+   "volume_km3": 2.1498,
+   "n_obs": 2,
+   "n_cells": 11256,
+   "map": "extent_maps/2026-11-26.png"
+  },
+  {
+   "date": "2026-11-27",
+   "level_m": -13.529,
+   "area_km2": 2742.0,
+   "volume_km3": 2.033,
+   "n_obs": 2,
+   "n_cells": 10968,
+   "map": "extent_maps/2026-11-27.png"
   }
  ]
 }

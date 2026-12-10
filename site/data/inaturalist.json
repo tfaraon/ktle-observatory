@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T04:59:57Z",
+ "fetched_at": "2026-12-10T02:54:48Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -3471,7 +3471,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/55818566/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/55818566/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) pdubbin, some rights reserved (CC BY-NC)"
+    "attribution": "(c) pdubbin, bazı hakları saklıdır (CC BY-NC)"
    }
   },
   {
@@ -4196,10 +4196,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/212499566/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/212499566/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/605144853/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/605144853/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) nautiboy, some rights reserved (CC BY-NC)"
+    "attribution": "(c) Kirby Morejohn, some rights reserved (CC BY-NC), uploaded by Kirby Morejohn"
    }
   },
   {
