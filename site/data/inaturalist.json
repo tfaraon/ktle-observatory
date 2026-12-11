@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-10T08:59:44Z",
+ "fetched_at": "2026-12-11T10:35:43Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -14,12 +14,72 @@
  },
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
-  "observations": 2795,
+  "observations": 2798,
   "species": 600,
   "observers": 320
  },
  "top_species": 12,
  "recent": [
+  {
+   "id": 419674282,
+   "url": "https://www.inaturalist.org/observations/419674282",
+   "observed_on": "2026-12-11",
+   "quality": "needs_id",
+   "taxon": {
+    "name": "Aculeata",
+    "common": "Ants, Bees, and Stinging Wasps",
+    "rank": "infraorder",
+    "group": "Insecta"
+   },
+   "guess": "Ants, Bees, and Stinging Wasps",
+   "observer": "mhiggs02",
+   "obscured": false,
+   "coords": [
+    -29.6488,
+    138.0633
+   ],
+   "photo": null
+  },
+  {
+   "id": 419673391,
+   "url": "https://www.inaturalist.org/observations/419673391",
+   "observed_on": "2026-12-11",
+   "quality": "research",
+   "taxon": {
+    "name": "Danaus petilia",
+    "common": "Lesser Wanderer",
+    "rank": "species",
+    "group": "Insecta"
+   },
+   "guess": "Lesser Wanderer",
+   "observer": "mhiggs02",
+   "obscured": false,
+   "coords": [
+    -29.6478,
+    138.063
+   ],
+   "photo": null
+  },
+  {
+   "id": 419673645,
+   "url": "https://www.inaturalist.org/observations/419673645",
+   "observed_on": "2026-12-11",
+   "quality": "research",
+   "taxon": {
+    "name": "Ptilotula penicillata",
+    "common": "White-plumed Honeyeater",
+    "rank": "species",
+    "group": "Aves"
+   },
+   "guess": "White-plumed Honeyeater",
+   "observer": "mhiggs02",
+   "obscured": false,
+   "coords": [
+    -29.6488,
+    138.0633
+   ],
+   "photo": null
+  },
   {
    "id": 417633461,
    "url": "https://www.inaturalist.org/observations/417633461",
@@ -529,76 +589,6 @@
     "license": "CC-BY-NC",
     "attribution": "(c) wanabecologist, some rights reserved (CC BY-NC)"
    }
-  },
-  {
-   "id": 416182381,
-   "url": "https://www.inaturalist.org/observations/416182381",
-   "observed_on": "2026-11-20",
-   "quality": "research",
-   "taxon": {
-    "name": "Acanthagenys rufogularis",
-    "common": "Spiny-cheeked Honeyeater",
-    "rank": "species",
-    "group": "Aves"
-   },
-   "guess": "Spiny-cheeked Honeyeater",
-   "observer": "wanabecologist",
-   "obscured": false,
-   "coords": [
-    -27.7351,
-    138.2537
-   ],
-   "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/766425021/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/766425021/medium.jpg",
-    "license": "CC-BY-NC",
-    "attribution": "(c) wanabecologist, some rights reserved (CC BY-NC)"
-   }
-  },
-  {
-   "id": 416280866,
-   "url": "https://www.inaturalist.org/observations/416280866",
-   "observed_on": "2026-11-19",
-   "quality": "research",
-   "taxon": {
-    "name": "Taeniopygia guttata",
-    "common": "Zebra Finch",
-    "rank": "species",
-    "group": "Aves"
-   },
-   "guess": "Zebra Finch",
-   "observer": "wanabecologist",
-   "obscured": false,
-   "coords": [
-    -27.7204,
-    138.2542
-   ],
-   "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/766622897/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/766622897/medium.jpg",
-    "license": "CC-BY-NC",
-    "attribution": "(c) wanabecologist, some rights reserved (CC BY-NC)"
-   }
-  },
-  {
-   "id": 415686291,
-   "url": "https://www.inaturalist.org/observations/415686291",
-   "observed_on": "2026-11-19",
-   "quality": "needs_id",
-   "taxon": {
-    "name": "Chlorobalius leucoviridis",
-    "common": "Spotted Predatory Katydid",
-    "rank": "species",
-    "group": "Insecta"
-   },
-   "guess": "Spotted Predatory Katydid",
-   "observer": "mhiggs02",
-   "obscured": false,
-   "coords": [
-    -29.6496,
-    138.0606
-   ],
-   "photo": null
   }
  ],
  "species": [
@@ -1395,6 +1385,23 @@
   },
   {
    "count": 11,
+   "taxon_id": 508976,
+   "url": "https://www.inaturalist.org/taxa/508976",
+   "taxon": {
+    "name": "Ptilotula penicillata",
+    "common": "White-plumed Honeyeater",
+    "rank": "species",
+    "group": "Aves"
+   },
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/450560617/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/450560617/medium.jpg",
+    "license": "CC-BY-SA",
+    "attribution": "(c) JJ Harrison, some rights reserved (CC BY-SA)"
+   }
+  },
+  {
+   "count": 11,
    "taxon_id": 827392,
    "url": "https://www.inaturalist.org/taxa/827392",
    "taxon": {
@@ -1523,23 +1530,6 @@
     "group": "Insecta"
    },
    "photo": null
-  },
-  {
-   "count": 10,
-   "taxon_id": 508976,
-   "url": "https://www.inaturalist.org/taxa/508976",
-   "taxon": {
-    "name": "Ptilotula penicillata",
-    "common": "White-plumed Honeyeater",
-    "rank": "species",
-    "group": "Aves"
-   },
-   "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/450560617/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/450560617/medium.jpg",
-    "license": "CC-BY-SA",
-    "attribution": "(c) JJ Harrison, some rights reserved (CC BY-SA)"
-   }
   },
   {
    "count": 10,
@@ -2567,6 +2557,18 @@
   },
   {
    "count": 5,
+   "taxon_id": 333775,
+   "url": "https://www.inaturalist.org/taxa/333775",
+   "taxon": {
+    "name": "Danaus petilia",
+    "common": "Lesser Wanderer",
+    "rank": "species",
+    "group": "Insecta"
+   },
+   "photo": null
+  },
+  {
+   "count": 5,
    "taxon_id": 341427,
    "url": "https://www.inaturalist.org/taxa/341427",
    "taxon": {
@@ -3112,18 +3114,6 @@
     "license": "CC-BY-NC-SA",
     "attribution": "(c) Arthur Chapman, some rights reserved (CC BY-NC-SA), uploaded by Arthur Chapman"
    }
-  },
-  {
-   "count": 4,
-   "taxon_id": 333775,
-   "url": "https://www.inaturalist.org/taxa/333775",
-   "taxon": {
-    "name": "Danaus petilia",
-    "common": "Lesser Wanderer",
-    "rank": "species",
-    "group": "Insecta"
-   },
-   "photo": null
   },
   {
    "count": 4,
