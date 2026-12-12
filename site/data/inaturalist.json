@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-11T10:35:43Z",
+ "fetched_at": "2026-12-12T10:43:07Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -2040,7 +2040,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/218461984/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/218461984/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Tom Hunt, some rights reserved (CC BY-NC), uploaded by Tom Hunt"
+    "attribution": "(c) Tom Hunt, bazı hakları saklıdır (CC BY-NC), yükleyen: Tom Hunt"
    }
   },
   {
@@ -2379,10 +2379,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/246358000/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/246358000/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/422869386/square.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/422869386/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) rosewise, some rights reserved (CC BY-NC), uploaded by rosewise"
+    "attribution": "(c) jo2023, some rights reserved (CC BY-NC)"
    }
   },
   {
@@ -3361,10 +3361,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/91751453/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/91751453/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/683315123/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/683315123/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Stephen Downes, some rights reserved (CC BY-NC), uploaded by Stephen Downes"
+    "attribution": "(c) Lawrence Hylton, some rights reserved (CC BY-NC), uploaded by Lawrence Hylton"
    }
   },
   {
