@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T08:52:11Z",
+ "fetched_at": "2026-12-14T09:08:12Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -15,7 +15,7 @@
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
   "observations": 2810,
-  "species": 602,
+  "species": 601,
   "observers": 320
  },
  "top_species": 12,
@@ -24,7 +24,7 @@
    "id": 419957942,
    "url": "https://www.inaturalist.org/observations/419957942",
    "observed_on": "2026-12-13",
-   "quality": "needs_id",
+   "quality": "research",
    "taxon": {
     "name": "Anthus australis",
     "common": "Australian Pipit",
@@ -258,7 +258,7 @@
    "id": 419957949,
    "url": "https://www.inaturalist.org/observations/419957949",
    "observed_on": "2026-12-11",
-   "quality": "needs_id",
+   "quality": "research",
    "taxon": {
     "name": "Taeniopygia guttata",
     "common": "Zebra Finch",
@@ -300,12 +300,12 @@
    "observed_on": "2026-12-01",
    "quality": "needs_id",
    "taxon": {
-    "name": "Holconia",
-    "common": "Banded Huntsman Spiders",
-    "rank": "genus",
+    "name": "Deleninae",
+    "common": null,
+    "rank": "subfamily",
     "group": "Arachnida"
    },
-   "guess": "Banded Huntsman Spiders",
+   "guess": "Deleninae",
    "observer": "mhiggs02",
    "obscured": false,
    "coords": [
@@ -1401,10 +1401,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/123574818/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/123574818/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/441173091/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/441173091/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Wei Li Jiang, some rights reserved (CC BY-NC), uploaded by Wei Li Jiang"
+    "attribution": "(c) Caiden, some rights reserved (CC BY-NC), uploaded by Caiden"
    }
   },
   {
@@ -3548,7 +3548,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/59216376/square.jpeg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/59216376/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) benjamynweil, some rights reserved (CC BY-NC), uploaded by benjamynweil"
+    "attribution": "(c) benjamynweil, alguns direitos reservados (CC BY-NC), carregado por benjamynweil"
    }
   },
   {
@@ -4125,8 +4125,8 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/212499709/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/212499709/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/188188183/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/188188183/medium.jpg",
     "license": "CC-BY-NC",
     "attribution": "(c) nautiboy, some rights reserved (CC BY-NC)"
    }
