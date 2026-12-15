@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T09:08:12Z",
+ "fetched_at": "2026-12-15T15:05:37Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -3400,7 +3400,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/55818566/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/55818566/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) pdubbin, bazı hakları saklıdır (CC BY-NC)"
+    "attribution": "(c) pdubbin, some rights reserved (CC BY-NC)"
    }
   },
   {
@@ -3548,7 +3548,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/59216376/square.jpeg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/59216376/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) benjamynweil, alguns direitos reservados (CC BY-NC), carregado por benjamynweil"
+    "attribution": "(c) benjamynweil, some rights reserved (CC BY-NC), uploaded by benjamynweil"
    }
   },
   {
