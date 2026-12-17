@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T09:19:33Z",
+ "fetched_at": "2026-12-17T01:34:48Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -3745,7 +3745,7 @@
    "taxon_id": 450910,
    "url": "https://www.inaturalist.org/taxa/450910",
    "taxon": {
-    "name": "Theclinesthes serpentatus",
+    "name": "Theclinesthes serpentata",
     "common": "Saltbush Blue",
     "rank": "species",
     "group": "Insecta"
