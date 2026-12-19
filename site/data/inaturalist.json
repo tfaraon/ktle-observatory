@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T23:51:46Z",
+ "fetched_at": "2026-12-19T23:27:26Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -15,7 +15,7 @@
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
   "observations": 2810,
-  "species": 601,
+  "species": 602,
   "observers": 320
  },
  "top_species": 12,
@@ -300,12 +300,12 @@
    "observed_on": "2026-12-01",
    "quality": "needs_id",
    "taxon": {
-    "name": "Deleninae",
-    "common": null,
-    "rank": "subfamily",
+    "name": "Neosparassus",
+    "common": "Badge Huntsman Spiders",
+    "rank": "genus",
     "group": "Arachnida"
    },
-   "guess": "Deleninae",
+   "guess": "Badge Huntsman Spiders",
    "observer": "mhiggs02",
    "obscured": false,
    "coords": [
