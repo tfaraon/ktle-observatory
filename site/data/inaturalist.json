@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T23:27:26Z",
+ "fetched_at": "2026-12-20T23:48:27Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -1692,10 +1692,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/153075408/square.jpeg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/153075408/medium.jpeg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/754503659/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/754503659/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Deb, some rights reserved (CC BY-NC), uploaded by Deb"
+    "attribution": "(c) wallyinoz, some rights reserved (CC BY-NC)"
    }
   },
   {
