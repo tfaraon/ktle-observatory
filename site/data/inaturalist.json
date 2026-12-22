@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T23:48:27Z",
+ "fetched_at": "2026-12-22T02:22:30Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -1401,10 +1401,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/441173091/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/441173091/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/123574818/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/123574818/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Caiden, some rights reserved (CC BY-NC), uploaded by Caiden"
+    "attribution": "(c) Wei Li Jiang, some rights reserved (CC BY-NC), uploaded by Wei Li Jiang"
    }
   },
   {
@@ -5221,10 +5221,10 @@
     "group": "Plantae"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/228587097/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/228587097/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/676458966/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/676458966/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Wayne Martin, some rights reserved (CC BY-NC), uploaded by Wayne Martin"
+    "attribution": "(c) lilyperry, some rights reserved (CC BY-NC)"
    }
   },
   {
