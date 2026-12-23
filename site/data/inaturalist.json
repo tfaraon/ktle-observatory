@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T02:22:30Z",
+ "fetched_at": "2026-12-23T00:42:57Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -3090,6 +3090,23 @@
   },
   {
    "count": 4,
+   "taxon_id": 527847,
+   "url": "https://www.inaturalist.org/taxa/527847",
+   "taxon": {
+    "name": "Earias paralella",
+    "common": "Three-barred Earis",
+    "rank": "species",
+    "group": "Insecta"
+   },
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/6199560/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/6199560/medium.jpg",
+    "license": "CC-BY-NC-SA",
+    "attribution": "(c) Bill & Mark Bell, some rights reserved (CC BY-NC-SA)"
+   }
+  },
+  {
+   "count": 4,
    "taxon_id": 853326,
    "url": "https://www.inaturalist.org/taxa/853326",
    "taxon": {
@@ -3823,23 +3840,6 @@
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/141115425/medium.jpg",
     "license": "CC-BY-NC",
     "attribution": "(c) cinclosoma, some rights reserved (CC BY-NC), uploaded by cinclosoma"
-   }
-  },
-  {
-   "count": 3,
-   "taxon_id": 527847,
-   "url": "https://www.inaturalist.org/taxa/527847",
-   "taxon": {
-    "name": "Earias paralella",
-    "common": "Three-barred Earis",
-    "rank": "species",
-    "group": "Insecta"
-   },
-   "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/6199560/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/6199560/medium.jpg",
-    "license": "CC-BY-NC-SA",
-    "attribution": "(c) Bill & Mark Bell, some rights reserved (CC BY-NC-SA)"
    }
   },
   {
@@ -5030,23 +5030,6 @@
   },
   {
    "count": 2,
-   "taxon_id": 556500,
-   "url": "https://www.inaturalist.org/taxa/556500",
-   "taxon": {
-    "name": "Earias chlorodes",
-    "common": null,
-    "rank": "species",
-    "group": "Insecta"
-   },
-   "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/9629557/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/9629557/medium.jpg",
-    "license": "CC-BY",
-    "attribution": "(c) dhobern, some rights reserved (CC BY)"
-   }
-  },
-  {
-   "count": 2,
    "taxon_id": 556948,
    "url": "https://www.inaturalist.org/taxa/556948",
    "taxon": {
@@ -5424,6 +5407,23 @@
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/82408717/medium.jpg",
     "license": "CC-BY",
     "attribution": "(c) Kym Nicolson, some rights reserved (CC BY), uploaded by Kym Nicolson"
+   }
+  },
+  {
+   "count": 2,
+   "taxon_id": 932892,
+   "url": "https://www.inaturalist.org/taxa/932892",
+   "taxon": {
+    "name": "Hakea leucoptera",
+    "common": "silver needlewood",
+    "rank": "species",
+    "group": "Plantae"
+   },
+   "photo": {
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/238797697/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/238797697/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) mikew65, some rights reserved (CC BY-NC)"
    }
   }
  ]
