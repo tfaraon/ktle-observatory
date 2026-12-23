@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:55:17Z",
+  "generated_at": "2026-12-23T01:47:17Z",
   "method": "Rai et al. (2026) — adapted to the SWOT L2 HR Raster product",
   "citation": "Rai, A.K., Cohen, T.J., Armon, M. & Marx, S.K. (2026). Volumetric analysis of a playa lake using SWOT data: an improved understanding of the inflows to Kati Thanda-Lake Eyre. Journal of Hydrology 676, 135652.",
   "doi": "10.1016/j.jhydrol.2026.135652",
@@ -16,7 +16,7 @@
     "resolution": "100",
     "min_coverage": 0.15
   },
-  "n_granules": 437,
+  "n_granules": 439,
   "map_bounds": [
     [
       -29.139241027832032,
@@ -1282,6 +1282,18 @@
       "scene_area_km2": 14044.379,
       "overlap_cells": 85496,
       "map": "area_maps/2026-12-17.png"
+    },
+    {
+      "area_km2": 6516.037,
+      "uncert_km2": 2.883,
+      "n_scenes": 2,
+      "n_cells": 678835,
+      "coverage": 0.9185,
+      "partial": false,
+      "date": "2026-12-18",
+      "scene_area_km2": 6523.664,
+      "overlap_cells": 171,
+      "map": "area_maps/2026-12-18.png"
     }
   ]
 }
