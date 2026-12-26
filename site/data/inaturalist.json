@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T00:39:39Z",
+ "fetched_at": "2026-12-26T00:30:46Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -15,7 +15,7 @@
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
   "observations": 2810,
-  "species": 603,
+  "species": 604,
   "observers": 320
  },
  "top_species": 12,
@@ -1074,7 +1074,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/343861522/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/343861522/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) scottytar, some rights reserved (CC BY-NC)"
+    "attribution": "(c) scottytar, bazı hakları saklıdır (CC BY-NC)"
    }
   },
   {
@@ -1217,7 +1217,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/35095128/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/35095128/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Ray Turnbull, some rights reserved (CC BY-NC), uploaded by Ray Turnbull"
+    "attribution": "(c) Ray Turnbull, bazı hakları saklıdır (CC BY-NC), yükleyen: Ray Turnbull"
    }
   },
   {
@@ -2949,7 +2949,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/52647025/square.jpeg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/52647025/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Mohammad Marafi, some rights reserved (CC BY-NC), uploaded by Mohammad Marafi"
+    "attribution": "(c) Mohammad Marafi, bazı hakları saklıdır (CC BY-NC), yükleyen: Mohammad Marafi"
    }
   },
   {
