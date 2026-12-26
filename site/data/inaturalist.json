@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T00:30:46Z",
+ "fetched_at": "2026-12-26T23:58:42Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -920,8 +920,8 @@
    "photo": {
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/221651506/square.jpeg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/221651506/medium.jpeg",
-    "license": "CC-BY-NC-SA",
-    "attribution": "(c) Arthur Chapman, some rights reserved (CC BY-NC-SA), uploaded by Arthur Chapman"
+    "license": "CC-BY-NC",
+    "attribution": "(c) Arthur Chapman, some rights reserved (CC BY-NC), uploaded by Arthur Chapman"
    }
   },
   {
@@ -2949,7 +2949,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/52647025/square.jpeg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/52647025/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Mohammad Marafi, bazı hakları saklıdır (CC BY-NC), yükleyen: Mohammad Marafi"
+    "attribution": "(c) Mohammad Marafi, some rights reserved (CC BY-NC), uploaded by Mohammad Marafi"
    }
   },
   {
