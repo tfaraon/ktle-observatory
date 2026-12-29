@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T00:12:20Z",
+ "fetched_at": "2026-12-29T03:11:26Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -14,8 +14,8 @@
  },
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
-  "observations": 2810,
-  "species": 603,
+  "observations": 2811,
+  "species": 604,
   "observers": 320
  },
  "top_species": 12,
@@ -850,10 +850,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/390986664/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/390986664/medium.jpg",
-    "license": "CC-BY-NC-SA",
-    "attribution": "(c) jimchurches, some rights reserved (CC BY-NC-SA), uploaded by jimchurches"
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/187562017/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/187562017/medium.jpg",
+    "license": "CC-BY-NC",
+    "attribution": "(c) David Cook, some rights reserved (CC BY-NC)"
    }
   },
   {
