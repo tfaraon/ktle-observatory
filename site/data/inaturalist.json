@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T03:11:26Z",
+ "fetched_at": "2026-12-30T01:32:36Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -1678,7 +1678,7 @@
     "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/257262014/square.jpg",
     "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/257262014/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Steve Murray, some rights reserved (CC BY-NC), uploaded by Steve Murray"
+    "attribution": "由 Steve Murray 所上傳的 (c) Steve Murray，保留部份權利CC BY-NC"
    }
   },
   {
@@ -3283,10 +3283,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/375263196/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/375263196/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/141367445/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/141367445/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) David Kaliss, some rights reserved (CC BY-NC), uploaded by David Kaliss"
+    "attribution": "(c) Дмитрий Осипов, some rights reserved (CC BY-NC), uploaded by Дмитрий Осипов"
    }
   },
   {
@@ -4411,10 +4411,10 @@
     "group": "Aves"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/461663650/square.jpeg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/461663650/medium.jpeg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/1927693/square.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/1927693/medium.jpg",
     "license": "CC-BY-NC",
-    "attribution": "(c) Daniel Eugenio Pérez Garrido, some rights reserved (CC BY-NC), uploaded by Daniel Eugenio Pérez Garrido"
+    "attribution": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools"
    }
   },
   {
@@ -4651,10 +4651,10 @@
     "group": "Insecta"
    },
    "photo": {
-    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/178842819/square.jpg",
-    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/178842819/medium.jpg",
+    "square": "https://inaturalist-open-data.s3.amazonaws.com/photos/310290987/square.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/310290987/medium.jpeg",
     "license": "CC-BY-NC",
-    "attribution": "(c) bree jashin, some rights reserved (CC BY-NC), uploaded by bree jashin"
+    "attribution": "(c) Linda Rogan EntSocVic, some rights reserved (CC BY-NC), uploaded by Linda Rogan EntSocVic"
    }
   },
   {
