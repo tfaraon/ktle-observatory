@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T01:17:07Z",
+ "fetched_at": "2027-01-01T01:36:25Z",
  "demo": false,
  "stale": false,
  "errors": [],
@@ -14,9 +14,9 @@
  },
  "attribution": "Observations and photos from iNaturalist, each photo under the licence chosen by its observer.",
  "totals": {
-  "observations": 2811,
+  "observations": 2813,
   "species": 604,
-  "observers": 320
+  "observers": 321
  },
  "top_species": 12,
  "recent": [
