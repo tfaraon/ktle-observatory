@@ -1,8 +1,10 @@
 {
- "fetched_at": "2027-01-01T02:46:48Z",
+ "fetched_at": "2027-01-02T02:43:20Z",
  "demo": false,
  "stale": false,
- "errors": [],
+ "errors": [
+  "2027-01-01: HTTPError"
+ ],
  "source": "SILO, Queensland Government",
  "licence": "CC BY 4.0",
  "source_url": "https://www.longpaddock.qld.gov.au/silo/",
@@ -319,12 +321,6 @@
    "mean_mm": 2.48,
    "max_mm": 34.9,
    "png": "rain_maps/20261203.png"
-  },
-  {
-   "date": "2026-12-02",
-   "mean_mm": 0.14,
-   "max_mm": 8.4,
-   "png": "rain_maps/20261202.png"
   }
  ],
  "sum7": {
@@ -336,18 +332,14 @@
   "png": "rain_maps/sum7.png"
  },
  "sum30": {
-  "from": "2026-12-02",
+  "from": "2026-12-03",
   "to": "2026-12-31",
-  "n_days": 30,
-  "mean_mm": 21.29,
+  "n_days": 29,
+  "mean_mm": 21.15,
   "max_mm": 131.8,
   "png": "rain_maps/sum30.png"
  },
  "series": [
-  [
-   "2026-12-02",
-   0.14
-  ],
   [
    "2026-12-03",
    2.48
